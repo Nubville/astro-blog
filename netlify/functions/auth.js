@@ -19,10 +19,17 @@ export default async (req) => {
   authorizeUrl.searchParams.set('client_id', clientId);
   authorizeUrl.searchParams.set('redirect_uri', `${origin}/callback`);
   authorizeUrl.searchParams.set('scope', 'repo,user');
-  authorizeUrl.searchParams.set('state', crypto.randomUUID());
+  // Kept in a cookie so /callback can confirm this browser started the sign-in.
+  const state = crypto.randomUUID();
+  authorizeUrl.searchParams.set('state', state);
 
   return new Response(null, {
     status: 302,
-    headers: { Location: authorizeUrl.toString() },
+    headers: {
+      Location: authorizeUrl.toString(),
+      // Lax, not Strict: the cookie must survive the redirect back from GitHub.
+      'Set-Cookie': `__Host-oauth_state=${state}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`,
+      'Cache-Control': 'no-store',
+    },
   });
 };

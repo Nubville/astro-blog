@@ -205,17 +205,20 @@ const recentPosts = Object.values(postModules)
     margin: 2rem 0;
   }
 
+  /* No width here: images keep their own size and only shrink to fit. Stretching
+     a small screenshot to fill the column makes it blurry. */
   .post-body :global(img) {
     display: block;
-    width: 100%;
     max-width: 100%;
     height: auto;
-    margin-bottom: var(--ag-space-l);
+    margin: 0 auto var(--ag-space-l);
   }
 
   /* The trigger takes over the image's spacing so its focus ring hugs the image. */
   .post-body :global(.lightbox-trigger) {
-    margin-bottom: var(--ag-space-l);
+    margin: 0 auto var(--ag-space-l);
+    max-width: 100%;
+    width: fit-content;
   }
 
   .post-body :global(.lightbox-trigger img) {

@@ -2,7 +2,7 @@
 layout: ../../layouts/MarkdownPostLayout.astro
 title: 'Tap for Green: A Commander League Site, a Squirrel and One Very Long Day'
 pubDate: 2026-11-30
-description: 'Building a Magic: The Gathering league manager with Claude Code: shaped CSS themes, a CSS bug that was reported as working, a mascot named Tappit, and rules you can share as a link.'
+description: 'Building a Magic: The Gathering league manager with Claude Code: shape-shifting themes, a silent CSS bug and a squirrel named Tappit.'
 author: 'Andrew Garman'
 image:
   url: '/images/compressed/post20/home-page-tappit.webp'
@@ -21,7 +21,7 @@ I built it with Claude Code. I steered, from my terminal and sometimes from my p
 
 ## The pieces
 
-The website is [Astro](https://astro.build/) with [Lit](https://lit.dev/) web components, hosted on Netlify. Behind it is a small Node API with a SQLite database and Discord sign-in, which for now runs on my own computer in WSL, reached through a Cloudflare tunnel.
+The website is [Astro](https://astro.build/) with [Lit](https://lit.dev/) web components, hosted on Netlify. Behind it is a small Node API with a SQLite database and Discord sign-in.
 
 The important decision is that **the rules are data**. Each league has its own copy: points for placing, bonuses, eliminations, achievements and how ties work. Organisers edit them on a page, and standings are scored from whatever is there. My league's rules started as that spreadsheet and are now a template called “Precon league”.
 
@@ -29,9 +29,9 @@ Around that grew the things a real group needs: suggested game times in your own
 
 ## Themes that change shape
 
-My friends asked for color themes based on Magic's color combinations. We ended up with 32. Then I asked what it would look like to use CSS border shapes to give the colors their own feel, and not only their own paint. Green got leaf corners, Black got cut corners and jewels, White got stepped deco, Blue got scoops and capsules, and Red got slashed edges.
+My friends asked for color themes based on Magic's color combinations. We ended up with 32. Then I asked what it would look like to use CSS to shape borders and corners, giving the colors their own feel and not only their own paint. Green got leaf corners, Black got cut corners and jewels, White got stepped deco, Blue got scoops and capsules, and Red got slashed edges.
 
-<img src="/images/compressed/post20/five-border-shapes.webp" alt="The same “Suggested times” card shown five times, labeled Green, Black, White, Blue and Red. Green has rounded leaf-like corners on a dark forest background; Black has cut corners and six-sided buttons in purple; White is cream with stepped corners; Blue has scooped corners and pill-shaped buttons; Red has sliced corners and slanted buttons." width="1400" height="1076" loading="lazy" />
+<img src="/images/compressed/post20/five-border-shapes.webp" alt="The same “Suggested times” card shown five times in a column, labeled Green, Black, White, Blue and Red. Green has rounded leaf-like corners on a dark forest background; Black has cut corners and six-sided buttons in purple; White is cream with stepped corners; Blue has scooped corners and pill-shaped buttons; Red has sliced corners and slanted buttons." width="736" height="1748" loading="lazy" />
 
 The player names in these screenshots are made up.
 
@@ -103,7 +103,7 @@ Plain test messages worked in my own server. The next step was cards, which Disc
 - **Looking beats asserting.** Screenshots on loud backgrounds and real phones found things that passing tests didn't.
 - **Say what you want, including when you change your mind.** “I love it, but” was some of the most useful feedback I gave all day.
 
-Next up: announcements for my league, Google sign-in, and maybe Tappit popping in from the edges of the home page with some table talk. If other people start using it, the API moves off my computer, either to proper hosting or to a Raspberry Pi.
+Next up: announcements for my league, Google sign-in, and maybe Tappit popping in from the edges of the home page with some table talk. If other people start using it, the API gets a more permanent home.
 
 ---
 

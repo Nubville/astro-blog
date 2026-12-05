@@ -1,11 +1,11 @@
-// Shared by the full character sheet on About and the compact one elsewhere.
+// The numbers and trait on the character sheet.
 export const ABILITIES = [
-  { abbr: 'STR', score: 10 },
-  { abbr: 'DEX', score: 14 },
-  { abbr: 'CON', score: 13 },
-  { abbr: 'INT', score: 16 },
-  { abbr: 'WIS', score: 12 },
-  { abbr: 'CHA', score: 15 },
+  { abbr: 'STR', name: 'Strength', score: 10 },
+  { abbr: 'DEX', name: 'Dexterity', score: 14 },
+  { abbr: 'CON', name: 'Constitution', score: 13 },
+  { abbr: 'INT', name: 'Intelligence', score: 16 },
+  { abbr: 'WIS', name: 'Wisdom', score: 12 },
+  { abbr: 'CHA', name: 'Charisma', score: 15 },
 ];
 
 export const TRAIT =

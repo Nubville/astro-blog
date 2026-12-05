@@ -7,7 +7,7 @@ const allSeries = getAllSeries();
 ---
 
 <nav class="series-cards" aria-labelledby="series-cards-heading">
-  <h2 id="series-cards-heading">// series — follow a project</h2>
+  <h2 id="series-cards-heading">// campaigns</h2>
   <ul role="list">
     {allSeries.map((series) => (
       <li>
@@ -15,7 +15,7 @@ const allSeries = getAllSeries();
           <span class="tape" aria-hidden="true"></span>
           <Thumb post={series.cover} />
           <span class="photo-title">{series.title}</span>
-          {/* One pip per part. The count is written out below. */}
+          {/* One diamond per chapter. The count is written out below. */}
           <span class="pips" aria-hidden="true">
             {series.parts.map(() => (
               <span class="pip" />
@@ -23,8 +23,8 @@ const allSeries = getAllSeries();
           </span>
           <span class="photo-meta">
             {series.parts.length === 1
-              ? '1 part · just started'
-              : `${series.parts.length} parts · updated ${formatDate(series.updated)}`}
+              ? '1 chapter · just started'
+              : `${series.parts.length} chapters · updated ${formatDate(series.updated)}`}
           </span>
         </a>
       </li>
@@ -101,15 +101,16 @@ const allSeries = getAllSeries();
 
   .pips {
     display: flex;
-    gap: var(--ag-space-3xs);
-    margin: var(--ag-space-2xs) 0;
+    flex-wrap: wrap;
+    gap: var(--ag-space-xs);
+    margin: var(--ag-space-xs) var(--ag-space-3xs);
   }
 
   .pip {
     background: currentcolor;
-    flex: 1;
-    height: 0.3rem;
-    opacity: 0.55;
+    height: 0.65rem;
+    rotate: 45deg;
+    width: 0.65rem;
   }
 
   .photo-meta {

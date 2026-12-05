@@ -30,7 +30,7 @@ const interests = [
 <section class="hero" aria-label="Site introduction">
   <sketch-card type="character" class="profile-card">
     <div class="card-content profile-content">
-      <p class="profile-annotation">// profile card · v0.1</p>
+      <p class="profile-annotation">// character sheet</p>
 
       <div class="profile-body">
         <div class="portrait">
@@ -133,6 +133,9 @@ const interests = [
   }
 
   .profile-name {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: var(--ag-space-2xs);
+    text-align: center;
     color: var(--ink);
     font-family: var(--font-display);
     font-size: var(--ag-font-size-xl);
@@ -142,6 +145,7 @@ const interests = [
   }
 
   .profile-role {
+    text-align: center;
     color: var(--brand-1);
     font-family: var(--font-mono);
     font-size: var(--ag-font-size-xs);
@@ -161,6 +165,7 @@ const interests = [
   }
 
   .profile-tags {
+    justify-content: center;
     display: flex;
     flex-wrap: wrap;
     gap: var(--ag-space-2xs);

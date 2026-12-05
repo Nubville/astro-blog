@@ -1,138 +1,135 @@
 ---
 import { formatDate, TYPE_GLYPH, type Post } from '../posts';
-import { getPostSeries } from '../series';
+import { getCampaigns } from '../series';
 import Thumb from './Thumb.astro';
 
 interface Props {
   post: Post;
   headingLevel?: 'h2' | 'h3';
-  /** The newest post: photo beside the text once the card is wide enough. */
+  /** The newest post: a wider photo and a double-ruled frame. */
   featured?: boolean;
+  excerpt?: boolean;
 }
 
-const { post, headingLevel = 'h2', featured = false } = Astro.props;
+const { post, headingLevel = 'h2', featured = false, excerpt = true } = Astro.props;
 const HeadingTag = headingLevel;
-const seriesPlaces = getPostSeries(post.url);
+const campaigns = getCampaigns(post.url);
 ---
 
 <sketch-card type={post.type}>
   <div class:list={['card-content', { 'card-content--featured': featured }]}>
+    <p class={`card-kind card-kind--${post.type}`}>
+      <span aria-hidden="true">{TYPE_GLYPH[post.type]}</span> {post.type}
+    </p>
     <Thumb post={post} eager={featured} class="card-photo" />
     <div class="card-text">
-      <div class="card-type-label">
-        <span class={`stamp stamp--${post.type}`} aria-hidden="true">
-          {TYPE_GLYPH[post.type]}
-        </span>
-        <span class="stamp-text">{post.type}</span>
-      </div>
-      {seriesPlaces.map(({ series, part }) => (
-        <p class="card-series">
-          {series.title}, part {part.number} of {series.parts.length}
-        </p>
-      ))}
       <HeadingTag class="card-post-title">
         <a class="card-title" href={post.url}>
           {post.title}
         </a>
       </HeadingTag>
-      {post.description && <p class="card-excerpt">{post.description}</p>}
-      <time class="card-date" datetime={post.pubDate}>
-        {formatDate(post.pubDate)}
-      </time>
+      {excerpt && post.description && <p class="card-excerpt">{post.description}</p>}
+      <div class="card-footer">
+        <p class="card-series">
+          {campaigns.length === 0 && 'One-shot'}
+          {campaigns.map(({ series, part }) => (
+            <span>
+              {series.title}, chapter {part.number}
+              {series.parts.length > 1 && ` of ${series.parts.length}`}
+            </span>
+          ))}
+        </p>
+        <time class="card-date" datetime={post.pubDate}>
+          {formatDate(post.pubDate)}
+        </time>
+      </div>
     </div>
   </div>
 </sketch-card>
 
 <style>
   .card-content {
-    gap: var(--ag-space-m);
-    padding: var(--ag-space-m);
+    gap: var(--ag-space-s);
+    padding: var(--ag-space-s) var(--ag-space-s) var(--ag-space-m);
+  }
+
+  .card-content--featured {
+    border: 3px double var(--ink);
+    margin: var(--ag-space-2xs);
+  }
+
+  /* The photo is Thumb's own element, which scoped selectors don't reach. */
+  .card-content--featured :global(.card-photo) {
+    aspect-ratio: 16 / 7;
+    object-position: top;
+  }
+
+  .card-content--featured .card-title {
+    font-size: var(--ag-font-size-xl);
+  }
+
+  .card-kind {
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-xs);
+    letter-spacing: 0.14em;
+    margin: 0;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* The type is always written out; color only supports it. */
+  .card-kind--quest {
+    color: var(--brand-text);
+  }
+  .card-kind--spellbook {
+    color: var(--green-ink);
+  }
+  .card-kind--lore {
+    color: var(--amber-ink);
+  }
+  .card-kind--character {
+    color: var(--ink);
   }
 
   .card-text {
     display: flex;
     flex: 1;
     flex-direction: column;
-  }
-
-  @container sketch-card (min-width: 620px) {
-    .card-content--featured {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-    }
-
-    .card-content--featured .card-post-title {
-      font-size: var(--ag-font-size-xl);
-    }
-  }
-
-  /* ── Wax-seal stamp: a pressed ink stamp marking each post's
-     category, tilted like it was pressed by hand. Color + icon +
-     text together, so category is never carried by color alone. ── */
-  .card-type-label {
-    align-items: center;
-    display: flex;
-    gap: var(--ag-space-xs);
-    margin-bottom: var(--ag-space-s);
-  }
-
-  .stamp {
-    align-items: center;
-    border-radius: var(--ag-border-radius-pill);
-    border-style: solid;
-    border-width: var(--ag-border-width-l);
-    box-shadow: var(--shadow-cel);
-    display: flex;
-    flex-shrink: 0;
-    font-size: var(--ag-font-size-l);
-    height: 2.25rem;
-    justify-content: center;
-    width: 2.25rem;
-  }
-
-  .stamp--quest {
-    background: var(--ag-color-brand-fill-quiet);
-    border-color: var(--ag-color-brand-border-loud);
-    color: var(--ag-color-brand-on-quiet);
-    rotate: -4deg;
-  }
-  .stamp--spellbook {
-    background: var(--ag-color-accent-fill-quiet);
-    border-color: var(--ag-color-accent-border-normal);
-    color: var(--ag-color-accent-on-quiet);
-    rotate: 3deg;
-  }
-  .stamp--lore {
-    background: var(--ag-color-warning-fill-quiet);
-    border-color: var(--ag-color-warning-border-normal);
-    color: var(--ag-color-warning-on-normal);
-    rotate: -2deg;
-  }
-  .stamp--character {
-    background: var(--ag-color-success-fill-quiet);
-    border-color: var(--ag-color-success-border-normal);
-    color: var(--ag-color-success-on-normal);
-    rotate: 4deg;
-  }
-
-  .stamp-text {
-    color: var(--ink-faint);
-    font-family: var(--font-mono);
-    font-size: var(--ag-font-size-xs);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .card-series {
-    color: var(--ink-faint);
-    font-family: var(--font-mono);
-    font-size: var(--ag-font-size-xs);
-    margin: 0 0 var(--ag-space-2xs);
+    padding-inline: var(--ag-space-2xs);
   }
 
   .card-post-title {
     font-size: var(--ag-font-size-m);
     margin: 0 0 0.5rem;
+  }
+
+  .card-footer {
+    align-items: end;
+    border-top: 1px solid var(--pencil);
+    color: var(--ink-faint);
+    display: flex;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-2xs);
+    gap: var(--ag-space-2xs) var(--ag-space-s);
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: var(--ag-space-xs);
+  }
+
+  .card-series {
+    flex: 1 1 8rem;
+    margin: 0;
+
+    & span {
+      display: block;
+    }
+  }
+
+  .card-date {
+    font-size: inherit;
+    margin: 0;
+    padding: 0;
   }
 
   /* Stretches the title link to cover the whole card, so the card

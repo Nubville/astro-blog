@@ -132,3 +132,13 @@ export function getPostSeries(url: string): PostSeries[] {
       };
     });
 }
+
+/** Every campaign a post is a chapter of, including ones with only that chapter so far. */
+export function getCampaigns(url: string) {
+  const postSlug = slugOf(url);
+
+  return readSeries().flatMap((series) => {
+    const part = series.parts.find((item) => item.slug === postSlug);
+    return part ? [{ series, part }] : [];
+  });
+}

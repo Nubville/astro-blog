@@ -1,6 +1,13 @@
 ---
 import { ABILITIES, TRAIT } from '../character';
 
+interface Props {
+  /** The short sheet keeps scores and skills, for pages where the post leads. */
+  short?: boolean;
+}
+
+const { short = false } = Astro.props;
+
 const char = {
   class: 'Senior Front-End Developer',
   level: 15,
@@ -28,49 +35,59 @@ function mod(score: number): string {
 ---
 
 <section class="char-sheet" aria-label="Character sheet">
-  <!-- ── Header fields ─────────────────────────────── -->
-  <div class="sheet-header">
-    <div class="field-row">
-      <div class="field field--grow">
-        <span class="field-value">{char.class}</span>
-        <span class="field-label">Class</span>
+  {short ? (
+    <p class="sheet-line">
+      Level {char.level} · {char.class} · {char.alignment}
+    </p>
+  ) : (
+    <Fragment>
+      <!-- ── Header fields ─────────────────────────────── -->
+      <div class="sheet-header">
+        <div class="field-row">
+          <div class="field field--grow">
+            <span class="field-value">{char.class}</span>
+            <span class="field-label">Class</span>
+          </div>
+          <div class="field field--shrink">
+            <span class="field-value">{char.level}</span>
+            <span class="field-label">Level</span>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field field--grow">
+            <span class="field-value">{char.race}</span>
+            <span class="field-label">Race</span>
+          </div>
+          <div class="field field--grow">
+            <span class="field-value">{char.alignment}</span>
+            <span class="field-label">Alignment</span>
+          </div>
+        </div>
+        <div class="field field--full">
+          <span class="field-value">{char.background}</span>
+          <span class="field-label">Background</span>
+        </div>
       </div>
-      <div class="field field--shrink">
-        <span class="field-value">{char.level}</span>
-        <span class="field-label">Level</span>
-      </div>
-    </div>
-    <div class="field-row">
-      <div class="field field--grow">
-        <span class="field-value">{char.race}</span>
-        <span class="field-label">Race</span>
-      </div>
-      <div class="field field--grow">
-        <span class="field-value">{char.alignment}</span>
-        <span class="field-label">Alignment</span>
-      </div>
-    </div>
-    <div class="field field--full">
-      <span class="field-value">{char.background}</span>
-      <span class="field-label">Background</span>
-    </div>
-  </div>
+    </Fragment>
+  )}
 
   <!-- ── Ability scores ────────────────────────────── -->
-  <div class="sheet-section">
-    <ul class="abilities" role="list" aria-label="Ability scores">
-      {char.abilities.map((a) => (
-        <li class="ability">
-          <span class="ability-name">{a.abbr}</span>
-          <div class="ability-score" aria-label={`${a.abbr} score`}>
-            {a.score}
-          </div>
-          <div class="ability-mod" aria-label="modifier">
-            {mod(a.score)}
-          </div>
-        </li>
-      ))}
-    </ul>
+  <div class="sheet-section sheet-section--abilities">
+    <ability-dice>
+      <ul class="abilities" role="list" aria-label="Ability scores">
+        {char.abilities.map((a) => (
+          <li class="ability" data-ability={a.name} data-modifier={Math.floor((a.score - 10) / 2)}>
+            <span class="ability-name">{a.abbr}</span>
+            <span class="ability-score">{a.score}</span>
+            <span class="ability-mod">{mod(a.score)}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="roll-result" role="status"></p>
+      <p class="roll-hint" data-roll-hint hidden>
+        Select a score to roll a d20
+      </p>
+    </ability-dice>
     <p class="section-label">Ability Scores</p>
   </div>
 
@@ -89,29 +106,38 @@ function mod(score: number): string {
     <p class="section-label">Proficiencies &amp; Skills</p>
   </div>
 
-  <!-- ── Personality trait ─────────────────────────── -->
-  <div class="sheet-section">
-    <p class="trait-text">{char.trait}</p>
-    <p class="section-label">Personality Traits</p>
-  </div>
+  {!short && (
+    <Fragment>
+      <!-- ── Personality trait ─────────────────────────── -->
+      <div class="sheet-section">
+        <p class="trait-text">{char.trait}</p>
+        <p class="section-label">Personality Traits</p>
+      </div>
 
-  <!-- ── Equipment ─────────────────────────────────── -->
-  <div class="sheet-section sheet-section--last">
-    <ul class="equipment" role="list">
-      {char.equipment.map((item) => (
-        <li class="equipment-item">{item}</li>
-      ))}
-    </ul>
-    <p class="section-label">Equipment</p>
-  </div>
+      <!-- ── Equipment ─────────────────────────────────── -->
+      <div class="sheet-section sheet-section--last">
+        <ul class="equipment" role="list">
+          {char.equipment.map((item) => (
+            <li class="equipment-item">{item}</li>
+          ))}
+        </ul>
+        <p class="section-label">Equipment</p>
+      </div>
+    </Fragment>
+  )}
 </section>
+
+<script>
+  import '../custom-elements/ability-dice.js';
+</script>
 
 <style>
   /* ── Outer shell ──────────────────────────────────── */
   /* No outer margin — the Stack that places this owns the space around
      it. See src/components/Stack.astro. */
   .char-sheet {
-    border: 1.5px solid var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-cel-lg);
   }
 
   /* Dark themes only — see the matching comment in global.css on
@@ -206,60 +232,100 @@ function mod(score: number): string {
   }
 
   /* ── Ability scores ───────────────────────────────── */
+  .sheet-section--abilities {
+    background: var(--paper);
+  }
+
   .abilities {
     display: grid;
-    gap: var(--ag-space-xs);
-    grid-template-columns: repeat(6, 1fr);
+    gap: var(--ag-space-s) var(--ag-space-xs);
+    grid-template-columns: repeat(3, 1fr);
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
   .ability {
-    align-items: center;
     display: flex;
+  }
+
+  /* One shield per score, whether it's still plain markup or already a button
+     made by <ability-dice> (which Astro's scoping can't see, hence :global). */
+  .ability:not(:has(button)),
+  .ability :global(.ability-button) {
+    align-items: center;
+    background: var(--surface-raised);
+    border: 2px solid var(--ink);
+    border-radius: 0.75rem 0.75rem 1.4rem 1.4rem;
+    color: var(--ink);
+    display: flex;
+    flex: 1;
     flex-direction: column;
-    gap: 2px;
-    padding-bottom: var(--ag-space-xs);
-    position: relative;
+    font-family: var(--font-mono);
+    gap: var(--ag-space-3xs);
+    padding: var(--ag-space-2xs);
+  }
+
+  .ability :global(.ability-button) {
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--gold-1);
+      box-shadow: var(--shadow-cel);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--brand-text);
+      outline-offset: 3px;
+    }
   }
 
   .ability-name {
     color: var(--ink-faint);
-    font-family: var(--font-mono);
-    font-size: var(--ag-font-size-3xs);
+    font-size: var(--ag-font-size-2xs);
     letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 
   .ability-score {
-    background: var(--paper);
-    border: 1.5px solid var(--ink);
-    border-radius: 4px;
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: var(--ag-font-size-xl);
-    line-height: 1.4;
-    padding-block: var(--ag-space-2xs);
-    text-align: center;
-    width: 100%;
+    font-size: var(--ag-font-size-2xl);
+    line-height: 1.2;
   }
 
   .ability-mod {
     background: var(--paper);
-    border: 1.5px solid var(--ink);
-    border-radius: 50%;
-    bottom: -0.75rem;
+    border: 1px solid var(--pencil);
+    border-radius: var(--ag-border-radius-pill);
+    font-size: var(--ag-font-size-xs);
+    padding: 0 var(--ag-space-xs);
+  }
+
+  .roll-result {
     color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: var(--ag-font-size-3xs);
-    height: 1.5rem;
-    left: 50%;
-    line-height: 1.5rem;
-    position: absolute;
+    font-family: var(--font-annotation);
+    font-size: var(--ag-font-size-m);
+    margin: var(--ag-space-xs) 0 0;
+    min-height: 1.6em;
     text-align: center;
-    transform: translateX(-50%);
-    width: 1.5rem;
+  }
+
+  .roll-hint {
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-2xs);
+    margin: 0;
+    text-align: center;
+  }
+
+  .sheet-line {
+    background: var(--paper-dark);
+    border-bottom: 1.5px solid var(--ink);
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-2xs);
+    margin: 0;
+    padding: var(--ag-space-xs);
+    text-align: center;
+    text-transform: uppercase;
   }
 
   /* ── Skills ───────────────────────────────────────── */

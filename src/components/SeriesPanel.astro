@@ -9,20 +9,21 @@ interface Props {
 const { series, part } = Astro.props.postSeries;
 ---
 
-<nav class="series-panel" aria-label={`${series.title} series`}>
+<nav class="series-panel" aria-label={`${series.title} campaign`}>
   <Thumb post={series.cover} />
   <p class="panel-title">
     <a href={`/series/${series.slug}`}>{series.title}</a>
     <span class="panel-position">
-      Part {part.number} of {series.parts.length}
+      Campaign · chapter {part.number} of {series.parts.length}
     </span>
   </p>
   <ol role="list">
     {series.parts.map((item) => (
       <li>
-        <span class="step" aria-hidden="true">
-          {item.number}
-        </span>
+        <span
+          class:list={['step', { 'step--done': item.number <= part.number }]}
+          aria-hidden="true"
+        />
         <a href={item.url} aria-current={item.number === part.number ? 'page' : undefined}>
           {item.title}
         </a>
@@ -86,22 +87,18 @@ const { series, part } = Astro.props.postSeries;
     }
   }
 
+  /* A chapter tracker: filled up to the one being read. The current chapter
+     is also bold, and aria-current names it. */
   .step {
-    align-items: center;
-    border: 2px solid var(--pencil);
-    border-radius: 50%;
-    display: flex;
-    font-family: var(--font-mono);
-    font-size: var(--ag-font-size-2xs);
-    height: 1.6rem;
-    justify-content: center;
+    border: 2px solid var(--gold-1);
+    height: 0.85rem;
+    justify-self: center;
+    rotate: 45deg;
+    width: 0.85rem;
   }
 
-  /* The current part: filled step and bold title, never color alone. */
-  li:has([aria-current='page']) .step {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
+  .step--done {
+    background: var(--gold-1);
   }
 
   [aria-current='page'] {

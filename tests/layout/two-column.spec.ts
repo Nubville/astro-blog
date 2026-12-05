@@ -70,7 +70,7 @@ test.describe('three columns', () => {
 
   test('a post shows its series in the rail instead of above the text', async ({ page }) => {
     await page.goto('/posts/post-05-audio-full-system');
-    const nav = page.getByRole('navigation', { name: 'Root Meridian series', exact: true });
+    const nav = page.getByRole('navigation', { name: 'Root Meridian campaign', exact: true });
     await expect(nav).toHaveCount(1);
     await expect(nav).toHaveClass(/series-panel/);
     await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);

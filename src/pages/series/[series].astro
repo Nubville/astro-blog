@@ -15,15 +15,15 @@ const { series } = Astro.props as { series: Series };
 const posts = new Map(getPosts().map((post) => [post.slug, post]));
 ---
 
-<BaseLayout pageTitle={`${series.title} series`} description={series.description}>
+<BaseLayout pageTitle={`${series.title} campaign`} description={series.description}>
   <p>{series.description}</p>
   <ol class="rows" role="list">
     {series.parts.map((part) => (
-      <PostRow post={posts.get(part.slug)!} label={`Part ${part.number}`} />
+      <PostRow post={posts.get(part.slug)!} label={`Chapter ${part.number}`} />
     ))}
   </ol>
   <p>
-    <a href="/series">All series</a>
+    <a href="/series">All campaigns</a>
   </p>
 </BaseLayout>
 

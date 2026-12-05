@@ -29,14 +29,14 @@ const related = seriesPlaces.length
 
   {sections.length > 1 && (
     <nav class="on-this-page" aria-labelledby="toc-heading">
-      <h2 id="toc-heading">// on this page</h2>
-      <ul role="list">
+      <ol>
         {sections.map((section) => (
           <li>
             <a href={`#${section.slug}`}>{section.text}</a>
           </li>
         ))}
-      </ul>
+      </ol>
+      <h2 id="toc-heading">Encounters on this page</h2>
     </nav>
   )}
 
@@ -87,14 +87,29 @@ const related = seriesPlaces.length
   }
 
   .on-this-page {
-    border-top: 2px dashed var(--pencil);
-    padding-top: var(--ag-space-s);
+    background: var(--surface-raised);
+    border: 2px solid var(--pencil);
+    font-size: var(--ag-font-size-xs);
+    padding: var(--ag-space-s);
+
+    & ol {
+      margin: 0;
+      padding-left: var(--ag-space-l);
+    }
 
     & a {
       color: var(--ink);
       display: block;
-      font-size: var(--ag-font-size-xs);
       padding: var(--ag-space-2xs) 0;
+    }
+
+    & h2 {
+      border-top: 1px solid var(--pencil);
+      font-size: var(--ag-font-size-2xs);
+      margin: var(--ag-space-xs) 0 0;
+      padding-top: var(--ag-space-2xs);
+      text-align: center;
+      text-transform: uppercase;
     }
   }
 

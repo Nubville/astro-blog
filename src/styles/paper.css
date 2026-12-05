@@ -98,13 +98,6 @@ body::before {
   padding: 1rem 1.25rem;
 }
 
-/* On phones the stats would push the page's own content down a screen, so the
-   profile card stands alone until there's a sidebar for them. Must come
-   before the 938px query that undoes it: equal specificity, later wins. */
-.hero-sheet {
-  display: none;
-}
-
 .page-rail {
   container-type: inline-size;
   min-width: 0;
@@ -166,10 +159,6 @@ body::before {
 
   .content-col main > .page-rail {
     grid-area: rail;
-  }
-
-  .hero-sheet {
-    display: block;
   }
 }
 

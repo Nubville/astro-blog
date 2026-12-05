@@ -1,8 +1,8 @@
 ---
 const navItems = [
-  { href: '/', label: 'Home', icon: '⚓' },
+  { href: '/', label: 'Tavern', icon: '⚓' },
   { href: '/blog/', label: 'Quest Log', icon: '📜' },
-  { href: '/series/', label: 'Series', icon: '🧭' },
+  { href: '/series/', label: 'Campaigns', icon: '🧭' },
   { href: '/about/', label: 'About', icon: '⚔' },
   { href: '/tokens/', label: 'Design Tokens', icon: '🎨' },
 ];
@@ -344,6 +344,24 @@ function isActive(href: string) {
     background: var(--ink-faint);
     border-radius: 1px;
     transition: background var(--ag-transition-fast);
+  }
+
+  /* Just above the hamburger breakpoint the full nav is tight: the tagline
+     gives up its room first, then the gaps tighten. */
+  @media (max-width: 1199px) {
+    header {
+      gap: var(--ag-space-s);
+      padding-inline: var(--ag-space-m);
+    }
+
+    .brand-sub,
+    .nav-icon {
+      display: none;
+    }
+
+    .nav-link {
+      padding-inline: var(--ag-space-xs);
+    }
   }
 
   /* ── Mobile breakpoint ───────────────────────────── */

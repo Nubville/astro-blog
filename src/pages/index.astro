@@ -1,5 +1,6 @@
 ---
 import PostCard from '../components/PostCard.astro';
+import CharacterTraits from '../components/CharacterTraits.astro';
 import PostLog from '../components/PostLog.astro';
 import SeriesCards from '../components/SeriesCards.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -14,18 +15,18 @@ const log = older.slice(6);
   <div class="feed">
     <section aria-labelledby="latest-heading">
       <h2 id="latest-heading" class="feed-heading feed-heading--lead">
-        Latest entry
+        Active quest
       </h2>
       <PostCard post={latest} headingLevel="h3" featured />
     </section>
 
     <section aria-labelledby="recent-heading">
       <h2 id="recent-heading" class="feed-heading">
-        Recent entries
+        Recent encounters
       </h2>
       <div class="posts-grid">
         {recent.map((post) => (
-          <PostCard post={post} headingLevel="h3" />
+          <PostCard post={post} headingLevel="h3" excerpt={false} />
         ))}
       </div>
     </section>
@@ -33,14 +34,17 @@ const log = older.slice(6);
     {log.length > 0 && (
       <section id="log" aria-labelledby="log-heading">
         <h2 id="log-heading" class="feed-heading">
-          Earlier in the log
+          Session log
         </h2>
         <PostLog posts={log} />
       </section>
     )}
   </div>
 
-  <SeriesCards slot="rail" />
+  <Fragment slot="rail">
+    <SeriesCards />
+    <CharacterTraits />
+  </Fragment>
 </BaseLayout>
 
 <style>

@@ -73,6 +73,9 @@ grids size to their own column.
 - Pages fill the right column with `slot="rail"` on `BaseLayout`.
 - `type` is the kind of post: `quest` builds, `spellbook` code, `lore` campaigns,
   `character` characters.
+- The site leans into its tabletop theme: series are "campaigns" with "chapters" in
+  visible text (URLs and code still say series). The sidebar is a full character sheet
+  (`sheet="short"` on posts) that folds behind a toggle on narrow screens.
 - Dark themes (`lamplight`, `horde`, `forest`) share selector lists; add a new dark theme
   to each. Use `--brand-text`, not `--brand-1`, for red text.
 

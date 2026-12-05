@@ -1,0 +1,94 @@
+---
+import CharacterSheet from './CharacterSheet.astro';
+
+interface Props {
+  short?: boolean;
+}
+
+const { short = false } = Astro.props;
+---
+
+<sheet-fold>
+  <button
+    type="button"
+    class="fold-toggle"
+    data-fold-toggle
+    aria-expanded="false"
+    aria-controls="character-sheet"
+    hidden
+  >
+    Character sheet
+  </button>
+  <div id="character-sheet" class="fold-body">
+    <CharacterSheet short={short} />
+    <p class="tags-link">
+      <a href="/tags/">Browse all tags</a>
+    </p>
+  </div>
+</sheet-fold>
+
+<script>
+  import '../custom-elements/sheet-fold.js';
+</script>
+
+<style>
+  sheet-fold {
+    display: block;
+  }
+
+  .fold-toggle {
+    background: var(--surface-raised);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-cel);
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-s);
+    padding: var(--ag-space-s);
+    text-transform: uppercase;
+    width: 100%;
+
+    /* Open and closed are told apart by the mark, not color. */
+    &::after {
+      content: ' ▾' / '';
+    }
+
+    &[aria-expanded='true']::after {
+      content: ' ▴' / '';
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--brand-text);
+      outline-offset: 3px;
+    }
+  }
+
+  :global(sheet-fold[data-ready]:not([data-open])) .fold-body {
+    display: none;
+  }
+
+  .fold-toggle + .fold-body {
+    margin-top: var(--ag-space-s);
+  }
+
+  .tags-link {
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-xs);
+    margin: var(--ag-space-s) 0 0;
+  }
+
+  /* With a sidebar to sit in, the sheet is always open. */
+  @container content-col (min-width: 938px) {
+    .fold-toggle {
+      display: none;
+    }
+
+    :global(sheet-fold[data-ready]:not([data-open])) .fold-body {
+      display: block;
+    }
+
+    .fold-toggle + .fold-body {
+      margin-top: 0;
+    }
+  }
+</style>

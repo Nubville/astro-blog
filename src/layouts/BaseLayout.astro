@@ -1,10 +1,10 @@
 ---
 import Binding from '../components/Binding.astro';
-import CompactSheet from '../components/CompactSheet.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import PageHeader from '../components/PageHeader.astro';
+import SidebarSheet from '../components/SidebarSheet.astro';
 import Stack from '../components/Stack.astro';
 import '../styles/global.css';
 
@@ -39,8 +39,8 @@ interface Props {
   heroNameHeading?: 'h1' | 'h2';
   /** The "// path" line above the page title. */
   eyebrow?: string;
-  /** Stats and trait under the profile card. Off where the page says it itself. */
-  showSheet?: boolean;
+  /** The sidebar's character sheet. Posts take the short one. */
+  sheet?: 'full' | 'short';
 }
 
 const {
@@ -53,7 +53,7 @@ const {
   pubDate,
   heroNameHeading = 'h2',
   eyebrow = Astro.url.pathname.replace(/^\/|\/$/g, '') || 'home',
-  showSheet = true,
+  sheet = 'full',
 } = Astro.props;
 
 // Titles read "Post name — Andrew Garman — Dev Blog", except the homepage,
@@ -141,16 +141,12 @@ const publishedISO = pubDate ? new Date(pubDate).toISOString() : undefined;
           <main>
             <Stack
               as="aside"
-              space="2xl"
+              space="l"
               class="hero-section"
               aria-label="Author profile and site navigation"
             >
               <Hero nameHeading={heroNameHeading} />
-              {showSheet && (
-                <div class="hero-sheet">
-                  <CompactSheet />
-                </div>
-              )}
+              <SidebarSheet short={sheet === 'short'} />
             </Stack>
 
             {showPageTitle ? (

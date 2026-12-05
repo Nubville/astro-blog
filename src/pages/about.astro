@@ -1,5 +1,4 @@
 ---
-import CharacterSheet from '../components/CharacterSheet.astro';
 import CharacterTraits from '../components/CharacterTraits.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { LINKS, SITE_AUTHOR } from '../consts';
@@ -15,7 +14,7 @@ const personSchema = {
 };
 ---
 
-<BaseLayout pageTitle="About" showPageTitle={false} showSheet={false}>
+<BaseLayout pageTitle="About" showPageTitle={false}>
   <script
     is:inline
     type="application/ld+json"
@@ -101,7 +100,6 @@ const personSchema = {
     </section>
   </div>
   <Fragment slot="rail">
-    <CharacterSheet />
     <CharacterTraits />
   </Fragment>
 </BaseLayout>

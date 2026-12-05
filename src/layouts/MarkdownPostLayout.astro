@@ -5,7 +5,7 @@ import SeriesContents from '../components/SeriesContents.astro';
 import SeriesPager from '../components/SeriesPager.astro';
 import { DEFAULT_SOCIAL_IMAGE, SITE_AUTHOR } from '../consts';
 import { formatDate, TYPE_GLYPH, type CardType } from '../posts';
-import { getPostSeries } from '../series';
+import { getCampaigns, getPostSeries } from '../series';
 
 const { frontmatter, headings = [] } = Astro.props;
 const type: CardType = frontmatter.type ?? 'quest';
@@ -15,6 +15,7 @@ const pubDate = new Date(frontmatter.pubDate).toISOString().slice(0, 10);
 // hero image. The header renders the title first instead, so drop that one.
 const bodyHtml = (await Astro.slots.render('default')).replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, '');
 const seriesPlaces = getPostSeries(Astro.url.pathname);
+const campaigns = getCampaigns(Astro.url.pathname);
 
 const postImage = frontmatter.image?.url ?? DEFAULT_SOCIAL_IMAGE;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
@@ -46,7 +47,7 @@ const blogPostingSchema = {
   imageAlt={frontmatter.image?.alt}
   type="article"
   pubDate={frontmatter.pubDate}
-  showSheet={false}
+  sheet="short"
 >
   <script
     is:inline
@@ -57,14 +58,39 @@ const blogPostingSchema = {
   <article class="post-article">
     <image-lightbox>
       <header class="post-header">
-        <p class="post-date">
-          <span aria-hidden="true">{TYPE_GLYPH[type]}</span> {type} ·{' '}
-          <time datetime={pubDate}>{formatDate(pubDate)}</time>
-        </p>
-        <h1 class="post-title">{frontmatter.title}</h1>
-        <p class="post-description">
-          <em>{frontmatter.description}</em>
-        </p>
+        <div class="quest-header">
+          <h1 class="post-title">{frontmatter.title}</h1>
+          <dl class="quest-fields">
+            <div>
+              <dt>Type</dt>
+              <dd class="quest-type">
+                <span aria-hidden="true">{TYPE_GLYPH[type]}</span> {type}
+              </dd>
+            </div>
+            <div>
+              <dt>Session date</dt>
+              <dd>
+                <time datetime={pubDate}>{formatDate(pubDate)}</time>
+              </dd>
+            </div>
+            {campaigns.length === 0 && (
+              <div>
+                <dt>Campaign</dt>
+                <dd>One-shot</dd>
+              </div>
+            )}
+            {campaigns.map(({ series, part }) => (
+              <div>
+                <dt>Campaign</dt>
+                <dd>
+                  <a href={`/series/${series.slug}`}>{series.title}</a>, chapter {part.number}
+                  {series.parts.length > 1 && ` of ${series.parts.length}`}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <p class="post-description">{frontmatter.description}</p>
         <p class="post-author">Written by: {frontmatter.author}</p>
         {frontmatter.image && (
           <img
@@ -117,17 +143,55 @@ const blogPostingSchema = {
     margin-bottom: 2rem;
   }
 
-  .post-date {
-    color: var(--ink-faint);
-    font-family: var(--font-mono);
-    font-size: var(--ag-font-size-xs);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
+  .quest-header {
+    background: var(--surface-raised);
+    border: 3px double var(--ink);
+    margin-bottom: var(--ag-space-l);
+  }
+
+  .post-title {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+    margin: 0;
+    overflow-wrap: break-word;
+    padding: var(--ag-space-m);
+  }
+
+  .quest-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    margin: 0;
+
+    /* Label under the value, as on the character sheet. */
+    & div {
+      border-top: 1px solid var(--pencil);
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      padding: var(--ag-space-xs) var(--ag-space-s);
+    }
+
+    & dt {
+      color: var(--ink-faint);
+      font-family: var(--font-mono);
+      font-size: var(--ag-font-size-2xs);
+      text-transform: uppercase;
+    }
+
+    & dd {
+      font-size: var(--ag-font-size-s);
+      margin: 0;
+    }
+
+    & .quest-type {
+      text-transform: capitalize;
+    }
   }
 
   .post-description {
-    color: var(--ink-faint);
+    font-family: var(--font-annotation);
+    font-size: var(--ag-font-size-l);
+    line-height: 1.5;
     margin-bottom: 0.25rem;
   }
 

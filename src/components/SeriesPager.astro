@@ -9,9 +9,9 @@ interface Props {
 const { series, previous, next } = Astro.props.postSeries;
 ---
 
-<nav class="series-pager" aria-label={`Previous and next in the ${series.title} series`}>
+<nav class="series-pager" aria-label={`Previous and next in the ${series.title} campaign`}>
   <p class="pager-series">
-    <a href={`/series/${series.slug}`}>{series.title} series</a>
+    <a href={`/series/${series.slug}`}>{series.title} campaign</a>
   </p>
   <div class="pager-links">
     {previous && (
@@ -21,7 +21,7 @@ const { series, previous, next } = Astro.props.postSeries;
         </span>
         <span>
           <span class="pager-label">
-            <span aria-hidden="true">←</span> Previous: Part {previous.number}
+            <span aria-hidden="true">←</span> Previous session: chapter {previous.number}
           </span>
           <span class="pager-title">{previous.title}</span>
         </span>
@@ -34,7 +34,7 @@ const { series, previous, next } = Astro.props.postSeries;
         </span>
         <span>
           <span class="pager-label">
-            Next: Part {next.number} <span aria-hidden="true">→</span>
+            Next session: chapter {next.number} <span aria-hidden="true">→</span>
           </span>
           <span class="pager-title">{next.title}</span>
         </span>

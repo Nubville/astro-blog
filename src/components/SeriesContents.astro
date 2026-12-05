@@ -8,13 +8,13 @@ interface Props {
 const { series, part } = Astro.props.postSeries;
 ---
 
-<nav class="series-contents" aria-label={`${series.title} series`}>
+<nav class="series-contents" aria-label={`${series.title} campaign`}>
   <details>
     <summary>
       <span class="series-position">
-        Part {part.number} of {series.parts.length}
+        Chapter {part.number} of {series.parts.length}
       </span>
-      <span class="series-name">{series.title} series</span>
+      <span class="series-name">{series.title} campaign</span>
     </summary>
     <ol class="series-list">
       {series.parts.map((item) => (
@@ -26,7 +26,7 @@ const { series, part } = Astro.props.postSeries;
       ))}
     </ol>
     <p class="series-about">
-      <a href={`/series/${series.slug}`}>About this series</a>
+      <a href={`/series/${series.slug}`}>About this campaign</a>
     </p>
   </details>
 </nav>

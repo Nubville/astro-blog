@@ -7,7 +7,7 @@ import { getAllSeries } from '../../series';
 const allSeries = getAllSeries();
 ---
 
-<BaseLayout pageTitle="Series" description="Posts that follow one project from start to finish.">
+<BaseLayout pageTitle="Campaigns" description="Posts that follow one project from start to finish.">
   <p>Posts that follow one project from start to finish.</p>
   <ul class="series-index" role="list">
     {allSeries.map((series) => (
@@ -15,8 +15,10 @@ const allSeries = getAllSeries();
         <Thumb post={series.cover} />
         <div class="series-text">
           <p class="series-meta">
-            {series.parts.length === 1 ? '1 part · just started' : `${series.parts.length} parts`} ·
-            updated {formatDate(series.updated)}
+            {series.parts.length === 1
+              ? '1 chapter · just started'
+              : `${series.parts.length} chapters`}{' '}
+            · updated {formatDate(series.updated)}
           </p>
           <h2>
             <a href={`/series/${series.slug}`}>{series.title}</a>

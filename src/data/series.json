@@ -36,6 +36,6 @@
   "tap-for-green": {
     "title": "Tap for Green",
     "description": "Building a league manager for Magic: The Gathering Commander nights, with themes, rules you can share and a squirrel named Tappit.",
-    "posts": ["post-20-tap-for-green"]
+    "posts": ["post-20-tap-for-green", "post-21-tap-for-green-week-one"]
   }
 }

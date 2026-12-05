@@ -51,7 +51,8 @@ h1 {
    (not an Astro-scoped component), so no :global() wrapper is needed
    here — see the matching per-component overrides where it is. */
 [data-theme='lamplight'] h1,
-[data-theme='horde'] h1 {
+[data-theme='horde'] h1,
+[data-theme='forest'] h1 {
   color: var(--brand-3);
 }
 h2 {
@@ -212,7 +213,8 @@ sketch-card {
    Paper theme keeps its original flat "index card drawn on the same
    page" look. Add new dark themes to this selector list too. */
 [data-theme='lamplight'] sketch-card,
-[data-theme='horde'] sketch-card {
+[data-theme='horde'] sketch-card,
+[data-theme='forest'] sketch-card {
   background: var(--surface-raised);
   border-width: 2.25px;
   box-shadow: var(--shadow-cel-lg);

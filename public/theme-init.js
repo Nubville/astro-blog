@@ -20,6 +20,7 @@ var THEME_FONTS = {
   paper: ['family=Special+Elite'],
   lamplight: ['family=Bricolage+Grotesque:wght@400..800', 'family=JetBrains+Mono:wght@400;500;700'],
   horde: ['family=Bricolage+Grotesque:wght@400..800', 'family=JetBrains+Mono:wght@400;500;700'],
+  forest: ['family=Vollkorn:wght@400..800', 'family=JetBrains+Mono:wght@400;500;700'],
   wayfinder: ['family=Cabin+Sketch:wght@400;700', 'family=JetBrains+Mono:wght@400;500;700'],
 };
 

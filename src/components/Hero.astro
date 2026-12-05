@@ -155,7 +155,8 @@ const interests = [
      WCAG AA's 4.5:1 for body text. --brand-3 is the same brand hue at
      the lighter on-surface rung each dark theme already defines. */
   :global([data-theme='lamplight']) .profile-role,
-  :global([data-theme='horde']) .profile-role {
+  :global([data-theme='horde']) .profile-role,
+  :global([data-theme='forest']) .profile-role {
     color: var(--brand-3);
   }
 
@@ -202,7 +203,8 @@ const interests = [
      a border alone doesn't separate a chip from a busy dark page the
      way it does on light paper. */
   :global([data-theme='lamplight']) .tag,
-  :global([data-theme='horde']) .tag {
+  :global([data-theme='horde']) .tag,
+  :global([data-theme='forest']) .tag {
     background: var(--surface-raised);
   }
 
@@ -217,7 +219,8 @@ const interests = [
 
   /* Same --brand-1 contrast issue as .profile-role above, same fix. */
   :global([data-theme='lamplight']) .tag--dnd,
-  :global([data-theme='horde']) .tag--dnd {
+  :global([data-theme='horde']) .tag--dnd,
+  :global([data-theme='forest']) .tag--dnd {
     border-color: var(--brand-3);
     color: var(--brand-3);
   }

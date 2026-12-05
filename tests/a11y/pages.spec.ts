@@ -21,6 +21,7 @@ const pages = [
   { name: 'post shared between series', path: '/posts/post-06-discord-bot' },
   { name: 'series index', path: '/series' },
   { name: 'series', path: '/series/root-meridian' },
+  { name: 'tag', path: '/tags/dnd' },
 ];
 
 // Scan a specific post too: POST=/posts/post-15-foo npm run test:a11y
@@ -32,7 +33,10 @@ if (process.env.POST) pages.push({ name: `new post ${process.env.POST}`, path: p
 // [data-theme='x'] rules — see the :global() usage across components) both
 // went unnoticed for multiple commits because this suite only ever
 // exercised the default theme.
-const themes = ['paper', 'lamplight', 'horde', 'wayfinder'];
+// The rail only exists on wide screens, so scan at a width that has it.
+test.use({ viewport: { width: 1600, height: 900 } });
+
+const themes = ['paper', 'lamplight', 'horde', 'wayfinder', 'forest'];
 
 for (const { name, path } of pages) {
   for (const theme of themes) {

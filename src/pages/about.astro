@@ -1,4 +1,6 @@
 ---
+import CharacterSheet from '../components/CharacterSheet.astro';
+import CharacterTraits from '../components/CharacterTraits.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { LINKS, SITE_AUTHOR } from '../consts';
 import resume from '../data/resume.json';
@@ -13,7 +15,7 @@ const personSchema = {
 };
 ---
 
-<BaseLayout pageTitle="About" showPageTitle={false}>
+<BaseLayout pageTitle="About" showPageTitle={false} showSheet={false}>
   <script
     is:inline
     type="application/ld+json"
@@ -98,6 +100,10 @@ const personSchema = {
       ))}
     </section>
   </div>
+  <Fragment slot="rail">
+    <CharacterSheet />
+    <CharacterTraits />
+  </Fragment>
 </BaseLayout>
 
 <style>
@@ -131,7 +137,7 @@ const personSchema = {
   }
 
   .about-role {
-    color: var(--brand-1);
+    color: var(--brand-text);
     font-family: var(--font-mono);
     font-size: var(--ag-font-size-xs);
     letter-spacing: 0.12em;
@@ -269,8 +275,8 @@ const personSchema = {
     color: var(--green-ink);
   }
   .skill-tag--ai {
-    border-color: var(--brand-1);
-    color: var(--brand-1);
+    border-color: var(--brand-text);
+    color: var(--brand-text);
   }
 
   /* ── Timeline ─────────────────────────────────────── */
@@ -329,7 +335,7 @@ const personSchema = {
   }
 
   .timeline-company {
-    color: var(--brand-1);
+    color: var(--brand-text);
     font-family: var(--font-mono);
     font-size: var(--ag-font-size-xs);
     letter-spacing: 0.04em;
@@ -384,7 +390,7 @@ const personSchema = {
   }
 
   .education-school {
-    color: var(--brand-1);
+    color: var(--brand-text);
     font-family: var(--font-mono);
     font-size: var(--ag-font-size-xs);
     letter-spacing: 0.04em;

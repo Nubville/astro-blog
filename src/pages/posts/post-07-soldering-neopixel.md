@@ -10,7 +10,7 @@ image:
   width: 979
   height: 1305
 tags: ['dnd', 'esp32', 'maker', 'soldering', 'neopixel', 'hardware', 'props']
-type: spellbook
+type: quest
 ---
 
 # Root Meridian Part 5: First Solder, First Light

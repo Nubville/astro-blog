@@ -1,0 +1,120 @@
+---
+import { formatDate } from '../posts';
+import { getAllSeries } from '../series';
+import Thumb from './Thumb.astro';
+
+const allSeries = getAllSeries();
+---
+
+<nav class="series-cards" aria-labelledby="series-cards-heading">
+  <h2 id="series-cards-heading">// series — follow a project</h2>
+  <ul role="list">
+    {allSeries.map((series) => (
+      <li>
+        <a class="photo" href={`/series/${series.slug}`}>
+          <span class="tape" aria-hidden="true"></span>
+          <Thumb post={series.cover} />
+          <span class="photo-title">{series.title}</span>
+          {/* One pip per part. The count is written out below. */}
+          <span class="pips" aria-hidden="true">
+            {series.parts.map(() => (
+              <span class="pip" />
+            ))}
+          </span>
+          <span class="photo-meta">
+            {series.parts.length === 1
+              ? '1 part · just started'
+              : `${series.parts.length} parts · updated ${formatDate(series.updated)}`}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .series-cards {
+    container-type: inline-size;
+  }
+
+  h2 {
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-s);
+    margin: 0 0 var(--ag-space-m);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--ag-space-l);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li:nth-child(odd) .photo {
+    rotate: 0.9deg;
+  }
+
+  li:nth-child(even) .photo {
+    rotate: -1deg;
+  }
+
+  .photo {
+    background: var(--photo-surface);
+    border: 1px solid var(--pencil);
+    box-shadow: var(--shadow-cel-lg);
+    color: var(--photo-ink);
+    display: block;
+    padding: var(--ag-space-xs) var(--ag-space-xs) var(--ag-space-s);
+    position: relative;
+    text-decoration: none;
+
+    &:hover .photo-title {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--brand-text);
+      outline-offset: 4px;
+    }
+  }
+
+  .tape {
+    background: color-mix(in srgb, var(--gold-1) 70%, transparent);
+    height: 1.1rem;
+    left: 38%;
+    position: absolute;
+    rotate: -3deg;
+    top: -0.55rem;
+    width: 4.5rem;
+    z-index: 1;
+  }
+
+  .photo-title {
+    display: block;
+    font-family: var(--font-annotation);
+    font-size: var(--ag-font-size-l);
+    margin-top: var(--ag-space-xs);
+  }
+
+  .pips {
+    display: flex;
+    gap: var(--ag-space-3xs);
+    margin: var(--ag-space-2xs) 0;
+  }
+
+  .pip {
+    background: currentcolor;
+    flex: 1;
+    height: 0.3rem;
+    opacity: 0.55;
+  }
+
+  .photo-meta {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-2xs);
+  }
+</style>

@@ -10,7 +10,7 @@ image:
   width: 1254
   height: 1254
 tags: ['dnd', 'esp32', 'maker', 'discord', 'nodejs', 'wifi', 'props']
-type: spellbook
+type: quest
 ---
 
 # Root Meridian Part 4: The Compass Gets a Voice

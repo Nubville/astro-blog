@@ -1,11 +1,11 @@
 ---
 import Binding from '../components/Binding.astro';
-import CharacterSheet from '../components/CharacterSheet.astro';
+import CompactSheet from '../components/CompactSheet.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import PageHeader from '../components/PageHeader.astro';
 import Stack from '../components/Stack.astro';
-import TagNav from '../components/TagNav.astro';
 import '../styles/global.css';
 
 import {
@@ -37,25 +37,10 @@ interface Props {
    * markdown heading), so the sidebar name stays an 'h2' there.
    */
   heroNameHeading?: 'h1' | 'h2';
-  /**
-   * Below the 992px two-column breakpoint, hides everything in the
-   * sidebar except the profile card itself — character sheet, related
-   * posts, browse-tags — so a mobile visitor sees Hero then the article
-   * directly under it, instead of scrolling past several screens of
-   * content about the site first. Post pages pass this. Above 992px
-   * nothing changes: same sidebar every other page has (on post pages
-   * specifically, that sidebar is really just hero + article already,
-   * since posts don't populate a .traits-col).
-   */
-  compactHeroOnMobile?: boolean;
-  /**
-   * Renders the browse-tags nav in the sidebar. Only post pages set this —
-   * Home/Blog/About/Tags already have their own way to reach tags (the
-   * hero chips, the blog list, or the /tags index itself), so showing the
-   * full tag browser there was redundant; on a post it's the one place
-   * without another path to "what else is tagged like this."
-   */
-  showTagNav?: boolean;
+  /** The "// path" line above the page title. */
+  eyebrow?: string;
+  /** Stats and trait under the profile card. Off where the page says it itself. */
+  showSheet?: boolean;
 }
 
 const {
@@ -67,8 +52,8 @@ const {
   type = 'website',
   pubDate,
   heroNameHeading = 'h2',
-  compactHeroOnMobile = false,
-  showTagNav = false,
+  eyebrow = Astro.url.pathname.replace(/^\/|\/$/g, '') || 'home',
+  showSheet = true,
 } = Astro.props;
 
 // Titles read "Post name — Andrew Garman — Dev Blog", except the homepage,
@@ -161,22 +146,26 @@ const publishedISO = pubDate ? new Date(pubDate).toISOString() : undefined;
               aria-label="Author profile and site navigation"
             >
               <Hero nameHeading={heroNameHeading} />
-              <div
-                class:list={['hero-block', { 'hero-block--compact-mobile': compactHeroOnMobile }]}
-              >
-                <CharacterSheet />
-                <slot name="sidebar-extra" />
-                {showTagNav && <TagNav />}
-              </div>
+              {showSheet && (
+                <div class="hero-sheet">
+                  <CompactSheet />
+                </div>
+              )}
             </Stack>
 
             {showPageTitle ? (
               <div class="page-content">
-                <h1 class="page-title">{pageTitle}</h1>
+                <PageHeader title={pageTitle} eyebrow={eyebrow} />
                 <slot />
               </div>
             ) : (
               <slot />
+            )}
+
+            {Astro.slots.has('rail') && (
+              <div class="page-rail">
+                <slot name="rail" />
+              </div>
             )}
           </main>
         </div>
@@ -190,12 +179,3 @@ const publishedISO = pubDate ? new Date(pubDate).toISOString() : undefined;
   import '../custom-elements/sketch-card.js';
   import '../custom-elements/theme-switcher.js';
 </script>
-
-<style>
-  .page-title {
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-regular);
-    letter-spacing: 0.04em;
-    margin-bottom: 1.5rem;
-  }
-</style>

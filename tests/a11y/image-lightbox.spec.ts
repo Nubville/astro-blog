@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 // The page scans in pages.spec.ts only ever see the dialog closed, so the
 // open state and the APG keyboard behaviour need their own coverage.
 const postWithFigures = '/posts/post-06-discord-bot';
-const themes = ['paper', 'lamplight', 'horde', 'wayfinder'];
+const themes = ['paper', 'lamplight', 'horde', 'wayfinder', 'forest'];
 
 const openFirstFigure = async (page: Page) => {
   const trigger = page.locator('.post-body .lightbox-trigger').first();

@@ -10,7 +10,7 @@ image:
   width: 1400
   height: 1050
 tags: ['dnd', 'esp32', 'maker', 'arduino', 'stepper-motor', 'debugging', 'hardware']
-type: spellbook
+type: quest
 ---
 
 # The Stepper Motor Finally Moved: A Hardware Debugging Story

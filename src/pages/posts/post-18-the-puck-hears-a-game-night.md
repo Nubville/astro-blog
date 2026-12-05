@@ -10,7 +10,7 @@ image:
   width: 1400
   height: 900
 tags: ['dnd', 'esp32', 'maker', 'claude', 'props', 'wifi']
-type: spellbook
+type: quest
 ---
 
 # The Puck's First Game Night: 139 Minutes, Nothing Lost

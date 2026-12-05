@@ -1,18 +1,13 @@
 ---
+import { ABILITIES, TRAIT } from '../character';
+
 const char = {
   class: 'Senior Front-End Developer',
   level: 15,
   background: 'Animator · Designer · Maker',
   race: 'Human (Caffeinated)',
   alignment: 'Chaotic Good',
-  abilities: [
-    { abbr: 'STR', score: 10 },
-    { abbr: 'DEX', score: 14 },
-    { abbr: 'CON', score: 13 },
-    { abbr: 'INT', score: 16 },
-    { abbr: 'WIS', score: 12 },
-    { abbr: 'CHA', score: 15 },
-  ],
+  abilities: ABILITIES,
   skills: [
     { name: 'Web Components · Design Systems', type: 'code' },
     { name: 'TypeScript · React · Astro', type: 'code' },
@@ -22,8 +17,7 @@ const char = {
     { name: 'D&D 5e — Dungeon Master', type: 'dnd' },
     { name: 'Fishing · Kayaking', type: 'wild' },
   ],
-  trait:
-    'Started in Flash animation. Ended up in design systems. Will absolutely over-engineer a D&D prop at 2am.',
+  trait: TRAIT,
   equipment: ['Bambu P2S', 'Elegoo Saturn 2', 'Breadboard & solder', 'Worn dice bag'],
 };
 
@@ -123,7 +117,8 @@ function mod(score: number): string {
   /* Dark themes only — see the matching comment in global.css on
      sketch-card for why. */
   :global([data-theme='lamplight']) .char-sheet,
-  :global([data-theme='horde']) .char-sheet {
+  :global([data-theme='horde']) .char-sheet,
+  :global([data-theme='forest']) .char-sheet {
     background: var(--surface-raised);
   }
 

@@ -1,63 +1,71 @@
 ---
+import { formatDate, TYPE_GLYPH, type Post } from '../posts';
 import { getPostSeries } from '../series';
-
-type CardType = 'quest' | 'spellbook' | 'lore' | 'character';
+import Thumb from './Thumb.astro';
 
 interface Props {
-  type: CardType;
-  url: string;
-  title: string;
-  description?: string;
-  pubDate: string;
+  post: Post;
   headingLevel?: 'h2' | 'h3';
+  /** The newest post: photo beside the text once the card is wide enough. */
+  featured?: boolean;
 }
 
-const { type, url, title, description, pubDate, headingLevel = 'h2' } = Astro.props;
+const { post, headingLevel = 'h2', featured = false } = Astro.props;
 const HeadingTag = headingLevel;
-const seriesPlaces = getPostSeries(url);
-
-const BADGE: Record<CardType, string> = {
-  quest: '⚔',
-  spellbook: '✦',
-  lore: '🗺',
-  character: '⬡',
-};
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-}
+const seriesPlaces = getPostSeries(post.url);
 ---
 
-<sketch-card type={type}>
-  <div class="card-content">
-    <div class="card-type-label">
-      <span class={`stamp stamp--${type}`} aria-hidden="true">
-        {BADGE[type]}
-      </span>
-      <span class="stamp-text">{type}</span>
+<sketch-card type={post.type}>
+  <div class:list={['card-content', { 'card-content--featured': featured }]}>
+    <Thumb post={post} eager={featured} class="card-photo" />
+    <div class="card-text">
+      <div class="card-type-label">
+        <span class={`stamp stamp--${post.type}`} aria-hidden="true">
+          {TYPE_GLYPH[post.type]}
+        </span>
+        <span class="stamp-text">{post.type}</span>
+      </div>
+      {seriesPlaces.map(({ series, part }) => (
+        <p class="card-series">
+          {series.title}, part {part.number} of {series.parts.length}
+        </p>
+      ))}
+      <HeadingTag class="card-post-title">
+        <a class="card-title" href={post.url}>
+          {post.title}
+        </a>
+      </HeadingTag>
+      {post.description && <p class="card-excerpt">{post.description}</p>}
+      <time class="card-date" datetime={post.pubDate}>
+        {formatDate(post.pubDate)}
+      </time>
     </div>
-    {seriesPlaces.map(({ series, part }) => (
-      <p class="card-series">
-        {series.title}, part {part.number} of {series.parts.length}
-      </p>
-    ))}
-    <HeadingTag class="card-post-title">
-      <a class="card-title" href={url}>
-        {title}
-      </a>
-    </HeadingTag>
-    {description && <p class="card-excerpt">{description}</p>}
-    <time class="card-date" datetime={pubDate}>
-      {formatDate(pubDate)}
-    </time>
   </div>
 </sketch-card>
 
 <style>
+  .card-content {
+    gap: var(--ag-space-m);
+    padding: var(--ag-space-m);
+  }
+
+  .card-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  @container sketch-card (min-width: 620px) {
+    .card-content--featured {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .card-content--featured .card-post-title {
+      font-size: var(--ag-font-size-xl);
+    }
+  }
+
   /* ── Wax-seal stamp: a pressed ink stamp marking each post's
      category, tilted like it was pressed by hand. Color + icon +
      text together, so category is never carried by color alone. ── */
@@ -65,7 +73,7 @@ function formatDate(dateStr: string): string {
     align-items: center;
     display: flex;
     gap: var(--ag-space-xs);
-    margin-bottom: var(--ag-space-m);
+    margin-bottom: var(--ag-space-s);
   }
 
   .stamp {

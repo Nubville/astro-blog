@@ -5,7 +5,7 @@ pubDate: 2026-05-10
 description: 'The story of our Dragons of Stormwreck Isle campaign, told session by session. Four adventurers. One new DM. An island full of dragons, mushroom folk, and kobolds with ambitions.'
 author: 'Andrew Garman'
 tags: ['dnd', 'campaign', 'stormwreck-isle', 'chronicle']
-type: quest
+type: lore
 ---
 
 # Stormwreck Isle: A Campaign Chronicle

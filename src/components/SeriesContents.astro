@@ -44,6 +44,13 @@ const { series, part } = Astro.props.postSeries;
     }
   }
 
+  /* The rail's series panel takes over on the three-column spread. */
+  @container content-col (min-width: 1400px) {
+    .series-contents {
+      display: none;
+    }
+  }
+
   summary {
     align-items: baseline;
     cursor: pointer;

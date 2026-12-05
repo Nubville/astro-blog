@@ -13,21 +13,16 @@ import { expect, test } from '@playwright/test';
  * `@container content-col (min-width: 938px)` rule in paper.css.
  */
 const paths = [
-  { name: 'home', path: '/', hasTraits: true, hasTagNav: false },
-  { name: 'blog', path: '/blog', hasTraits: false, hasTagNav: false },
-  { name: 'about', path: '/about', hasTraits: false, hasTagNav: false },
-  { name: 'tags', path: '/tags', hasTraits: false, hasTagNav: false },
-  {
-    name: 'post',
-    path: '/posts/post-11-drupal-on-windows-wsl2',
-    hasTraits: false,
-    hasTagNav: true,
-  },
+  { name: 'home', path: '/', rail: 'visible' },
+  { name: 'blog', path: '/blog', rail: 'absent' },
+  { name: 'about', path: '/about', rail: 'visible' },
+  { name: 'tags', path: '/tags', rail: 'absent' },
+  { name: 'post', path: '/posts/post-11-drupal-on-windows-wsl2', rail: 'visible' },
 ];
 
 test.use({ viewport: { width: 1050, height: 900 } });
 
-for (const { name, path, hasTraits, hasTagNav } of paths) {
+for (const { name, path, rail } of paths) {
   test(`${name} lays out as two columns at 1050px`, async ({ page }) => {
     await page.goto(path);
     await page.waitForFunction(() => customElements.get('theme-switcher') !== undefined);
@@ -35,17 +30,17 @@ for (const { name, path, hasTraits, hasTagNav } of paths) {
     const result = await page.evaluate(() => {
       const main = document.querySelector('main')!;
       const hero = document.querySelector('.hero-section')!;
-      const traits = document.querySelector('.traits-col');
-      const tagNav = document.querySelector('.tag-nav');
+      const railEl = document.querySelector('.page-rail');
       return {
         trackCount: getComputedStyle(main).gridTemplateColumns.split(' ').filter(Boolean).length,
         heroArea: getComputedStyle(hero).gridArea.split(' / ')[0],
         heroWidth: Math.round(hero.getBoundingClientRect().width),
         mainWidth: Math.round(main.getBoundingClientRect().width),
-        traitsPresent: traits !== null,
-        traitsVisible: traits ? getComputedStyle(traits).display !== 'none' : false,
-        tagNavPresent: tagNav !== null,
-        tagNavVisible: tagNav ? getComputedStyle(tagNav).display !== 'none' : false,
+        rail: !railEl
+          ? 'absent'
+          : getComputedStyle(railEl).display === 'none'
+            ? 'hidden'
+            : 'visible',
         docWidth: document.documentElement.scrollWidth,
         viewport: window.innerWidth,
       };
@@ -57,20 +52,27 @@ for (const { name, path, hasTraits, hasTagNav } of paths) {
     // hero shouldn't be the full-width single column it is on mobile
     expect(result.heroWidth).toBeLessThan(result.mainWidth * 0.6);
 
-    // .traits-col only exists on the homepage, and must actually render
-    // (not collapse to nothing the way an unmatched named grid area would)
-    expect(result.traitsPresent, `${name} traits-col present`).toBe(hasTraits);
-    if (hasTraits) {
-      expect(result.traitsVisible, `${name} traits-col visible`).toBe(true);
-    }
-
-    // TagNav only renders on post pages now, not Home/Blog/About/Tags
-    expect(result.tagNavPresent, `${name} tag-nav present`).toBe(hasTagNav);
-    if (hasTagNav) {
-      expect(result.tagNavVisible, `${name} tag-nav visible`).toBe(true);
-    }
+    // a visible rail must actually render, not collapse into an unmatched grid area
+    expect(result.rail, `${name} rail`).toBe(rail);
 
     // and nothing pushes the page sideways
     expect(result.docWidth, 'horizontal overflow').toBeLessThanOrEqual(result.viewport + 1);
   });
 }
+
+test.describe('three columns', () => {
+  test.use({ viewport: { width: 1600, height: 900 } });
+
+  test('a post outside a series offers more of its kind', async ({ page }) => {
+    await page.goto('/posts/post-11-drupal-on-windows-wsl2');
+    await expect(page.getByRole('navigation', { name: '// more spellbook' })).toBeVisible();
+  });
+
+  test('a post shows its series in the rail instead of above the text', async ({ page }) => {
+    await page.goto('/posts/post-05-audio-full-system');
+    const nav = page.getByRole('navigation', { name: 'Root Meridian series', exact: true });
+    await expect(nav).toHaveCount(1);
+    await expect(nav).toHaveClass(/series-panel/);
+    await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+  });
+});

@@ -1,0 +1,111 @@
+---
+import type { PostSeries } from '../series';
+import Thumb from './Thumb.astro';
+
+interface Props {
+  postSeries: PostSeries;
+}
+
+const { series, part } = Astro.props.postSeries;
+---
+
+<nav class="series-panel" aria-label={`${series.title} series`}>
+  <Thumb post={series.cover} />
+  <p class="panel-title">
+    <a href={`/series/${series.slug}`}>{series.title}</a>
+    <span class="panel-position">
+      Part {part.number} of {series.parts.length}
+    </span>
+  </p>
+  <ol role="list">
+    {series.parts.map((item) => (
+      <li>
+        <span class="step" aria-hidden="true">
+          {item.number}
+        </span>
+        <a href={item.url} aria-current={item.number === part.number ? 'page' : undefined}>
+          {item.title}
+        </a>
+        <span class="step-photo">
+          <Thumb post={item} />
+        </span>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .series-panel {
+    background: var(--surface-raised);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-cel-lg);
+  }
+
+  .panel-title {
+    background: var(--paper-dark);
+    font-family: var(--font-annotation);
+    font-size: var(--ag-font-size-l);
+    margin: 0;
+    padding: var(--ag-space-xs) var(--ag-space-s);
+
+    & a {
+      color: var(--ink);
+    }
+  }
+
+  .panel-position {
+    color: var(--ink-faint);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-2xs);
+    text-transform: uppercase;
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: var(--ag-space-2xs) var(--ag-space-xs);
+  }
+
+  li {
+    align-items: center;
+    border-bottom: 1px dashed var(--pencil);
+    display: grid;
+    gap: var(--ag-space-xs);
+    grid-template-columns: 1.6rem 1fr 3.25rem;
+    padding: var(--ag-space-xs) 0;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    & a {
+      color: var(--ink);
+      font-size: var(--ag-font-size-xs);
+      line-height: 1.4;
+    }
+  }
+
+  .step {
+    align-items: center;
+    border: 2px solid var(--pencil);
+    border-radius: 50%;
+    display: flex;
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-2xs);
+    height: 1.6rem;
+    justify-content: center;
+  }
+
+  /* The current part: filled step and bold title, never color alone. */
+  li:has([aria-current='page']) .step {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  [aria-current='page'] {
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
+</style>

@@ -1,5 +1,7 @@
 ---
+import PostRow from '../../components/PostRow.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../posts';
 import { getAllSeries, type Series } from '../../series';
 
 export function getStaticPaths() {
@@ -10,21 +12,14 @@ export function getStaticPaths() {
 }
 
 const { series } = Astro.props as { series: Series };
+const posts = new Map(getPosts().map((post) => [post.slug, post]));
 ---
 
 <BaseLayout pageTitle={`${series.title} series`} description={series.description}>
   <p>{series.description}</p>
-  <ol class="series-parts">
+  <ol class="rows" role="list">
     {series.parts.map((part) => (
-      <li>
-        <a class="part-title" href={part.url}>
-          {part.title}
-        </a>
-        {part.description && <p class="part-description">{part.description}</p>}
-        <time class="part-date" datetime={part.pubDate}>
-          {part.pubDate}
-        </time>
-      </li>
+      <PostRow post={posts.get(part.slug)!} label={`Part ${part.number}`} />
     ))}
   </ol>
   <p>
@@ -33,28 +28,13 @@ const { series } = Astro.props as { series: Series };
 </BaseLayout>
 
 <style>
-  .series-parts {
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ag-space-s);
+    list-style: none;
     margin: var(--ag-space-l) 0;
-    padding-left: var(--ag-space-l);
-
-    & li {
-      margin-bottom: var(--ag-space-l);
-    }
-  }
-
-  .part-title {
-    font-weight: var(--font-weight-bold);
-  }
-
-  .part-description {
-    color: var(--ink-faint);
-    font-size: var(--ag-font-size-s);
-    margin: var(--ag-space-2xs) 0;
-  }
-
-  .part-date {
-    color: var(--ink-faint);
-    font-family: var(--font-mono);
-    font-size: var(--ag-font-size-xs);
+    max-width: 60rem;
+    padding: 0;
   }
 </style>

@@ -1,0 +1,52 @@
+---
+import { THUMB, thumbOf, TYPE_GLYPH, type CardType } from '../posts';
+
+interface Props {
+  post: { slug: string; image?: string; type: CardType };
+  eager?: boolean;
+  class?: string;
+}
+
+const { post, eager = false, class: className } = Astro.props;
+const src = thumbOf(post);
+---
+
+{/* Decorative: the post's title is always the text beside it. */}
+{src ? (
+  <img
+    class:list={['thumb', className]}
+    src={src}
+    alt=""
+    width={THUMB.width}
+    height={THUMB.height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+) : (
+  <span class:list={['thumb', 'thumb--drawn', className]} aria-hidden="true">
+    {TYPE_GLYPH[post.type]}
+  </span>
+)}
+
+<style>
+  .thumb {
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--pencil);
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  /* Stands in for a post with no image. */
+  .thumb--drawn {
+    align-items: center;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 10px, var(--pencil) 10px 11px),
+      var(--paper-dark);
+    color: var(--ink);
+    display: flex;
+    font-size: var(--ag-font-size-3xl);
+    justify-content: center;
+  }
+</style>

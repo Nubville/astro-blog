@@ -1,0 +1,71 @@
+---
+import { ABILITIES, TRAIT } from '../character';
+---
+
+<section class="compact-sheet" aria-label="Character summary">
+  <dl class="stats">
+    {ABILITIES.map(({ abbr, score }) => (
+      <div class="stat">
+        <dt>{abbr}</dt>
+        <dd>{score}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="trait">{TRAIT}</p>
+  <ul class="links" role="list">
+    <li>
+      <a href="/about/">Full character sheet</a>
+    </li>
+    <li>
+      <a href="/tags/">Browse all tags</a>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .stats {
+    display: grid;
+    gap: var(--ag-space-2xs);
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0 0 var(--ag-space-s);
+    text-align: center;
+  }
+
+  .stat {
+    background: var(--surface-raised);
+    border: 1px solid var(--pencil);
+    font-family: var(--font-mono);
+    padding: var(--ag-space-2xs);
+
+    & dt {
+      color: var(--ink-faint);
+      font-size: var(--ag-font-size-2xs);
+    }
+
+    & dd {
+      font-size: var(--ag-font-size-l);
+      margin: 0;
+    }
+  }
+
+  .trait {
+    border: 1px dashed var(--pencil);
+    font-family: var(--font-annotation);
+    line-height: 1.4;
+    margin: 0 0 var(--ag-space-s);
+    padding: var(--ag-space-s);
+  }
+
+  .links {
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    & a {
+      display: inline-block;
+      padding: var(--ag-space-2xs) 0;
+    }
+  }
+</style>

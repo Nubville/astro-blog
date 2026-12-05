@@ -10,7 +10,7 @@ image:
   width: 1400
   height: 1050
 tags: ['esp32', 'maker', 'hardware', '3d-print', 'wsl2', 'debugging', 'claude']
-type: spellbook
+type: quest
 ---
 
 # A Cheap Yellow Display That Tells Us What to Wear

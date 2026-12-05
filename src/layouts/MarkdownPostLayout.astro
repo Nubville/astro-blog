@@ -1,12 +1,19 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import PostSidebar from '../components/PostSidebar.astro';
+import PostRail from '../components/PostRail.astro';
 import SeriesContents from '../components/SeriesContents.astro';
 import SeriesPager from '../components/SeriesPager.astro';
 import { DEFAULT_SOCIAL_IMAGE, SITE_AUTHOR } from '../consts';
+import { formatDate, TYPE_GLYPH, type CardType } from '../posts';
 import { getPostSeries } from '../series';
 
-const { frontmatter } = Astro.props;
+const { frontmatter, headings = [] } = Astro.props;
+const type: CardType = frontmatter.type ?? 'quest';
+const pubDate = new Date(frontmatter.pubDate).toISOString().slice(0, 10);
+
+// Each post opens with its own "# Title", which would land below the date and
+// hero image. The header renders the title first instead, so drop that one.
+const bodyHtml = (await Astro.slots.render('default')).replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, '');
 const seriesPlaces = getPostSeries(Astro.url.pathname);
 
 const postImage = frontmatter.image?.url ?? DEFAULT_SOCIAL_IMAGE;
@@ -23,25 +30,6 @@ const blogPostingSchema = {
   publisher: { '@type': 'Person', name: SITE_AUTHOR },
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalURL },
 };
-
-type PostModule = {
-  frontmatter: { title: string; pubDate: string | Date; type?: string };
-  url: string;
-};
-
-const postModules = import.meta.glob<PostModule>('../pages/posts/*.{md,mdx}', { eager: true });
-const recentPosts = Object.values(postModules)
-  .filter(
-    (p) => p.frontmatter.title !== frontmatter.title && p.frontmatter.type === frontmatter.type
-  )
-  .sort((a, b) => {
-    const byDate =
-      new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime();
-    // Same tiebreak as index.astro/blog.astro — see the comment there.
-    return byDate !== 0 ? byDate : b.url.localeCompare(a.url);
-  })
-  .slice(0, 4)
-  .map((p) => ({ title: p.frontmatter.title, pubDate: p.frontmatter.pubDate, url: p.url }));
 ---
 
 <script>
@@ -58,8 +46,7 @@ const recentPosts = Object.values(postModules)
   imageAlt={frontmatter.image?.alt}
   type="article"
   pubDate={frontmatter.pubDate}
-  compactHeroOnMobile
-  showTagNav
+  showSheet={false}
 >
   <script
     is:inline
@@ -67,16 +54,14 @@ const recentPosts = Object.values(postModules)
     slot="head"
     set:html={JSON.stringify(blogPostingSchema)}
   />
-  <PostSidebar
-    slot="sidebar-extra"
-    posts={recentPosts}
-    postsLabel={`// more ${frontmatter.type ?? 'posts'}`}
-  />
-
   <article class="post-article">
     <image-lightbox>
       <header class="post-header">
-        <p class="post-date">{frontmatter.pubDate.toString().slice(0, 10)}</p>
+        <p class="post-date">
+          <span aria-hidden="true">{TYPE_GLYPH[type]}</span> {type} ·{' '}
+          <time datetime={pubDate}>{formatDate(pubDate)}</time>
+        </p>
+        <h1 class="post-title">{frontmatter.title}</h1>
         <p class="post-description">
           <em>{frontmatter.description}</em>
         </p>
@@ -89,25 +74,25 @@ const recentPosts = Object.values(postModules)
             alt={frontmatter.image.alt}
           />
         )}
-        <div class="tags">
+        <ul class="tags" role="list" aria-label="Tags">
           {frontmatter.tags.map((tag: string) => (
-            <p class="tag">
+            <li class="tag">
               <a href={`/tags/${tag}`}>{tag}</a>
-            </p>
+            </li>
           ))}
-        </div>
+        </ul>
       </header>
       {seriesPlaces.map((place) => (
         <SeriesContents postSeries={place} />
       ))}
-      <div class="post-body">
-        <slot />
-      </div>
+      <div class="post-body" set:html={bodyHtml} />
     </image-lightbox>
     {seriesPlaces.map((place) => (
       <SeriesPager postSeries={place} />
     ))}
   </article>
+
+  <PostRail slot="rail" url={Astro.url.pathname} {type} {seriesPlaces} {headings} />
 </BaseLayout>
 <style>
   /* No grid-area here on purpose. paper.css already assigns every direct
@@ -154,18 +139,20 @@ const recentPosts = Object.values(postModules)
 
   .post-header img {
     display: block;
-    /* A tall hero (a phone-shaped screenshot) would otherwise push the title
-       below the fold. With both dimensions auto, the two max values shrink the
-       image together, keeping its aspect ratio; the lightbox still opens the
-       full-size image. 15rem leaves 4:3 and wider at the usual 300px. */
+    /* Fills the column when the file is big enough, never stretches past its
+       own size, and a tall screenshot is capped so it doesn't bury the post.
+       With both dimensions auto the two max values keep the aspect ratio. */
     width: auto;
-    max-width: min(300px, 100%);
-    max-height: 15rem;
+    max-width: 100%;
+    max-height: 26rem;
     height: auto;
     margin-bottom: 1rem;
   }
 
   .tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
@@ -184,7 +171,8 @@ const recentPosts = Object.values(postModules)
   /* Dark themes only — see the matching comment in global.css on
      sketch-card for why. */
   :global([data-theme='lamplight']) .tag,
-  :global([data-theme='horde']) .tag {
+  :global([data-theme='horde']) .tag,
+  :global([data-theme='forest']) .tag {
     background: var(--surface-raised);
   }
 

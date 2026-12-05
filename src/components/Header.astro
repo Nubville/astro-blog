@@ -15,6 +15,7 @@ const THEMES = [
   { value: 'lamplight', label: 'Lamplight' },
   { value: 'horde', label: 'Horde' },
   { value: 'wayfinder', label: 'Wayfinder' },
+  { value: 'forest', label: 'Forest' },
 ];
 
 const { pathname } = Astro.url;
@@ -242,7 +243,8 @@ function isActive(href: string) {
      dark surfaces. --brand-3 is the same brand hue at the lighter
      on-surface rung each dark theme defines. */
   :global([data-theme='lamplight']) .nav-link--active,
-  :global([data-theme='horde']) .nav-link--active {
+  :global([data-theme='horde']) .nav-link--active,
+  :global([data-theme='forest']) .nav-link--active {
     border-color: var(--brand-3);
     color: var(--brand-3);
   }
@@ -478,7 +480,8 @@ function isActive(href: string) {
 
   /* Same --brand-1 contrast issue as .nav-link--active above, same fix. */
   :global([data-theme='lamplight']) .dialog-nav-link--active,
-  :global([data-theme='horde']) .dialog-nav-link--active {
+  :global([data-theme='horde']) .dialog-nav-link--active,
+  :global([data-theme='forest']) .dialog-nav-link--active {
     border-color: var(--brand-3);
     color: var(--brand-3);
   }

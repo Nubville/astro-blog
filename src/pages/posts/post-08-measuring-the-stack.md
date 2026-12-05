@@ -10,7 +10,7 @@ image:
   width: 1600
   height: 2133
 tags: ['dnd', 'esp32', 'maker', 'hardware', 'props', 'cad', 'fusion-360', '3d-print']
-type: spellbook
+type: quest
 ---
 
 # Root Meridian Part 6: The Cardboard Box Before Fusion 360

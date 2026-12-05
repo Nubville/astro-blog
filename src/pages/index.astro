@@ -1,96 +1,69 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import CharacterTraits from '../components/CharacterTraits.astro';
 import PostCard from '../components/PostCard.astro';
+import PostLog from '../components/PostLog.astro';
+import SeriesCards from '../components/SeriesCards.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts } from '../posts';
 
-type CardType = 'quest' | 'spellbook' | 'lore' | 'character';
-
-interface MarkdownPost {
-  url: string;
-  frontmatter: {
-    title: string;
-    pubDate: string;
-    description?: string;
-    type?: CardType;
-    tags?: string[];
-  };
-}
-
-const sortedPosts = Object.values(
-  import.meta.glob<MarkdownPost>('./posts/*.{md,mdx}', { eager: true })
-).sort((a, b) => {
-  const byDate =
-    new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime();
-  // pubDate is day-granularity, not a timestamp — two posts published the
-  // same day are a real tie Date can't break. Fall back to the URL, which
-  // (via the sequential post-NN slug) reflects actual writing order even
-  // when the date can't. Higher slug number = written later = sorts first.
-  return byDate !== 0 ? byDate : b.url.localeCompare(a.url);
-});
-
-const allPosts = sortedPosts.slice(0, 6);
-
-function deriveType(post: MarkdownPost): CardType {
-  if (post.frontmatter.type) return post.frontmatter.type;
-  const tags = post.frontmatter.tags ?? [];
-  if (tags.some((t) => ['dnd', 'd&d', 'gaming', 'character'].includes(t))) return 'character';
-  if (tags.some((t) => ['outdoors', 'fishing', 'kayak', '3dprint'].includes(t))) return 'lore';
-  if (tags.some((t) => ['learning in public', 'learning', 'community', 'blogging'].includes(t)))
-    return 'spellbook';
-  return 'quest';
-}
+const [latest, ...older] = getPosts();
+const recent = older.slice(0, 6);
+const log = older.slice(6);
 ---
 
 <BaseLayout pageTitle="Andrew Garman — Dev Blog" showPageTitle={false} heroNameHeading="h1">
-  <section class="latest" aria-labelledby="latest-heading">
-    <h2 id="latest-heading" class="section-heading">
-      Latest Posts
-    </h2>
-    <div class="posts-grid">
-      {allPosts.map((post) => (
-        <PostCard
-          type={deriveType(post)}
-          url={post.url}
-          title={post.frontmatter.title}
-          description={post.frontmatter.description}
-          pubDate={post.frontmatter.pubDate}
-          headingLevel="h3"
-        />
-      ))}
-    </div>
-  </section>
+  <div class="feed">
+    <section aria-labelledby="latest-heading">
+      <h2 id="latest-heading" class="feed-heading feed-heading--lead">
+        Latest entry
+      </h2>
+      <PostCard post={latest} headingLevel="h3" featured />
+    </section>
 
-  <div class="traits-col">
-    <CharacterTraits />
+    <section aria-labelledby="recent-heading">
+      <h2 id="recent-heading" class="feed-heading">
+        Recent entries
+      </h2>
+      <div class="posts-grid">
+        {recent.map((post) => (
+          <PostCard post={post} headingLevel="h3" />
+        ))}
+      </div>
+    </section>
+
+    {log.length > 0 && (
+      <section id="log" aria-labelledby="log-heading">
+        <h2 id="log-heading" class="feed-heading">
+          Earlier in the log
+        </h2>
+        <PostLog posts={log} />
+      </section>
+    )}
   </div>
+
+  <SeriesCards slot="rail" />
 </BaseLayout>
 
 <style>
-  /* .latest is its own container so posts-grid responds to its actual width,
-     not main-canvas (which fires at the full main width in the 3-col layout) */
-  .latest {
+  .feed {
     container-type: inline-size;
-    container-name: latest-col;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ag-space-2xl);
+    min-width: 0;
   }
 
-  /* Reset global main-canvas posts-grid rules — Astro scoped specificity wins */
+  .feed-heading {
+    font-size: var(--font-size-3);
+    margin-bottom: var(--ag-space-m);
+  }
+
+  .feed-heading--lead {
+    color: var(--brand-text);
+    font-size: var(--font-size-4);
+  }
+
+  /* Sized by the feed's own width, not main's: the rail takes some of that. */
   .posts-grid {
-    grid-template-columns: 1fr;
-  }
-
-  @container latest-col (min-width: 560px) {
-    .posts-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @container latest-col (min-width: 900px) {
-    .posts-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .section-heading {
-    margin-bottom: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
   }
 </style>

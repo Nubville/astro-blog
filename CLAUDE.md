@@ -63,6 +63,19 @@ Web Awesome is **not** used for layout or structure. The `wa-` prefix components
 | `sketch-card`  | `sketch-card`   | Drives internal card layout (portrait/text stacking)      |
 | `series-pager` | `.series-pager` | Puts previous and next links side by side at 480px+       |
 
+`.page-rail`, `.series-cards` and the home `.feed` are unnamed containers, so their
+grids size to their own column.
+
+## Posts, series and the right rail
+
+- Post lists read from `src/posts.ts` (sorting, dates, card types). Card thumbnails are
+  built from each post's `image.url` by `src/pages/thumbs/[slug].webp.ts`.
+- Pages fill the right column with `slot="rail"` on `BaseLayout`.
+- `type` is the kind of post: `quest` builds, `spellbook` code, `lore` campaigns,
+  `character` characters.
+- Dark themes (`lamplight`, `horde`, `forest`) share selector lists; add a new dark theme
+  to each. Use `--brand-text`, not `--brand-1`, for red text.
+
 ## Design Tokens
 
 Paper palette defined in `src/styles/paper.css`:

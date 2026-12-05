@@ -1,0 +1,106 @@
+---
+import { getPosts, slugOf, type CardType } from '../posts';
+import type { PostSeries } from '../series';
+import PostRow from './PostRow.astro';
+import SeriesPanel from './SeriesPanel.astro';
+
+interface Props {
+  url: string;
+  type?: CardType;
+  seriesPlaces: PostSeries[];
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { url, type, seriesPlaces, headings } = Astro.props;
+const sections = headings.filter((heading) => heading.depth === 2);
+const related = seriesPlaces.length
+  ? []
+  : getPosts()
+      .filter((post) => post.type === type && post.slug !== slugOf(url))
+      .slice(0, 4);
+---
+
+<div class="post-rail">
+  {seriesPlaces.map((place) => (
+    <div class="wide-only">
+      <SeriesPanel postSeries={place} />
+    </div>
+  ))}
+
+  {sections.length > 1 && (
+    <nav class="on-this-page" aria-labelledby="toc-heading">
+      <h2 id="toc-heading">// on this page</h2>
+      <ul role="list">
+        {sections.map((section) => (
+          <li>
+            <a href={`#${section.slug}`}>{section.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+
+  {related.length > 0 && (
+    <nav aria-labelledby="related-heading">
+      <h2 id="related-heading">// more {type}</h2>
+      <ul role="list" class="related">
+        {related.map((post) => (
+          <PostRow post={post} />
+        ))}
+      </ul>
+    </nav>
+  )}
+</div>
+
+<style>
+  .post-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ag-space-xl);
+  }
+
+  /* Below the three-column spread the box above the post and the pager already
+     cover the series, and a contents list after the article helps nobody. */
+  .wide-only,
+  .on-this-page {
+    display: none;
+  }
+
+  @container content-col (min-width: 1400px) {
+    .wide-only,
+    .on-this-page {
+      display: block;
+    }
+  }
+
+  h2 {
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-s);
+    margin: 0 0 var(--ag-space-xs);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .on-this-page {
+    border-top: 2px dashed var(--pencil);
+    padding-top: var(--ag-space-s);
+
+    & a {
+      color: var(--ink);
+      display: block;
+      font-size: var(--ag-font-size-xs);
+      padding: var(--ag-space-2xs) 0;
+    }
+  }
+
+  .related {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ag-space-xs);
+  }
+</style>

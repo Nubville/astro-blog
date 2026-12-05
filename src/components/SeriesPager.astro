@@ -1,5 +1,6 @@
 ---
 import type { PostSeries } from '../series';
+import Thumb from './Thumb.astro';
 
 interface Props {
   postSeries: PostSeries;
@@ -15,18 +16,28 @@ const { series, previous, next } = Astro.props.postSeries;
   <div class="pager-links">
     {previous && (
       <a class="pager-link" href={previous.url} rel="prev">
-        <span class="pager-label">
-          <span aria-hidden="true">←</span> Previous: Part {previous.number}
+        <span class="pager-photo">
+          <Thumb post={previous} />
         </span>
-        <span class="pager-title">{previous.title}</span>
+        <span>
+          <span class="pager-label">
+            <span aria-hidden="true">←</span> Previous: Part {previous.number}
+          </span>
+          <span class="pager-title">{previous.title}</span>
+        </span>
       </a>
     )}
     {next && (
       <a class="pager-link pager-link--next" href={next.url} rel="next">
-        <span class="pager-label">
-          Next: Part {next.number} <span aria-hidden="true">→</span>
+        <span class="pager-photo">
+          <Thumb post={next} />
         </span>
-        <span class="pager-title">{next.title}</span>
+        <span>
+          <span class="pager-label">
+            Next: Part {next.number} <span aria-hidden="true">→</span>
+          </span>
+          <span class="pager-title">{next.title}</span>
+        </span>
       </a>
     )}
   </div>
@@ -54,6 +65,7 @@ const { series, previous, next } = Astro.props.postSeries;
     /* Stays on the right even when there's no previous part beside it. */
     .pager-link--next {
       grid-column: 2;
+      flex-direction: row-reverse;
       text-align: right;
     }
   }
@@ -62,13 +74,19 @@ const { series, previous, next } = Astro.props.postSeries;
     border: 1px solid var(--pencil);
     border-radius: 2px;
     color: var(--ink);
-    display: block;
+    align-items: center;
+    display: flex;
+    gap: var(--ag-space-s);
     padding: var(--ag-space-s);
     text-decoration: none;
 
     &:hover {
       border-color: var(--ink);
     }
+  }
+
+  .pager-photo {
+    flex: 0 0 5.5rem;
   }
 
   .pager-label {

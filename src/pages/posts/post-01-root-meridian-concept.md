@@ -10,7 +10,7 @@ image:
   width: 1080
   height: 1080
 tags: ['dnd', 'esp32', 'maker', 'arduino', 'props', 'neopixel']
-type: spellbook
+type: quest
 ---
 
 # Building a D&D Prop with an ESP32: The Root Meridian

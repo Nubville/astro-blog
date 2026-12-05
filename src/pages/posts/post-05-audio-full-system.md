@@ -10,7 +10,7 @@ image:
   width: 979
   height: 1305
 tags: ['dnd', 'esp32', 'maker', 'arduino', 'props', 'dfplayer', 'audio', 'stepper-motor']
-type: spellbook
+type: quest
 ---
 
 # Root Meridian Part 3: The Needle Flies, the Speaker Speaks

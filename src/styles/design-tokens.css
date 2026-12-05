@@ -9,6 +9,14 @@
   --brand-2: var(--ag-color-brand-border-loud);
   --brand-3: var(--ag-color-brand-70);
 
+  /* Brand red for text. --brand-1 is a fill color and only passes as text
+     on the light themes; dark themes use a lighter rung below. */
+  --brand-text: var(--brand-1);
+
+  /* Taped photo prints: paper-and-ink on light themes, inverted on dark. */
+  --photo-surface: var(--surface-raised);
+  --photo-ink: var(--ink);
+
   /* Accent */
   --accent-1: var(--ag-color-text-link);
   --accent-2: var(--ag-color-accent-40);
@@ -43,4 +51,12 @@
   /* Radii */
   --radius-cel: var(--ag-border-radius-s);
   --radius-cel-lg: var(--ag-border-radius-m);
+}
+
+[data-theme='lamplight'],
+[data-theme='horde'],
+[data-theme='forest'] {
+  --brand-text: var(--brand-3);
+  --photo-surface: var(--ink);
+  --photo-ink: var(--paper);
 }

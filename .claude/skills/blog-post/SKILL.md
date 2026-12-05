@@ -44,12 +44,13 @@ image:
   width: 1400
   height: 900
 tags: ['lowercase', 'hyphenated'] # reuse existing tags where possible (grep other posts)
-type: spellbook # quest | spellbook | lore | character
+type: quest # quest | spellbook | lore | character
 ---
 ```
 
-`type`: `spellbook` = technical/build write-ups (most posts), `quest` = campaign/session
-chronicle, `lore` = worldbuilding/reflection, `character` = D&D character (post 14).
+`type` says what kind of post it is, so pick by subject rather than defaulting:
+`quest` = building a physical thing or chasing a goal (hardware, props), `spellbook` = code
+and tooling, `lore` = campaigns, worldbuilding and reflection, `character` = D&D character.
 After the frontmatter, repeat the title as a single `# H1`, then `##` sections. Never skip
 heading levels (accessibility is the top priority on this site).
 

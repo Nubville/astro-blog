@@ -10,7 +10,7 @@ image:
   width: 1239
   height: 1615
 tags: ['dnd', 'esp32', 'maker', 'hardware', 'props', 'cad', 'fusion-360', '3d-print']
-type: spellbook
+type: quest
 ---
 
 # Root Meridian Part 7: Solving Problems That Do Not Exist Yet

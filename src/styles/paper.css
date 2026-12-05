@@ -26,6 +26,17 @@ body {
     linear-gradient(90deg, color-mix(in oklab, var(--gold-1) 9%, transparent) 1px, transparent 1px);
 }
 
+/* Forest: a leaf-green grid, the same idea as wayfinder's teal one. */
+[data-theme='forest'] body {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--accent-1) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--accent-1) 7%, transparent) 1px,
+      transparent 1px
+    );
+}
+
 /* Wayfinder is light like paper, but keeps its own lagoon-teal grid
    (via --accent-1, which resolves to this theme's teal) rather than
    paper's blue-tinted one — a small texture-level nod to the sea
@@ -87,36 +98,31 @@ body::before {
   padding: 1rem 1.25rem;
 }
 
-/* This wrapper exists only to hide/show a group as a unit — it should
-   never be a box of its own, or its children would sit outside the
-   sidebar Stack's rhythm and butt against each other at 0px. Dissolving
-   it makes CharacterSheet / PostSidebar / TagNav direct children of the
-   Stack, so they pick up its gap like everything else. */
-.hero-block {
-  display: contents;
+/* On phones the stats would push the page's own content down a screen, so the
+   profile card stands alone until there's a sidebar for them. Must come
+   before the 938px query that undoes it: equal specificity, later wins. */
+.hero-sheet {
+  display: none;
 }
 
-/* Below the two-column breakpoint, post pages skip straight to Hero
-   then the article — this hides the character sheet, related posts, and
-   browse-tags, not Hero itself (Hero sits outside this wrapper in
-   BaseLayout) — see compactHeroOnMobile there. Undone below, inside the
-   992px container query — must come before it in source order: equal
-   specificity means the later rule wins regardless of which one sits in
-   a conditional, so a plain rule placed after this block would silently
-   beat the container query's override even when it matches. */
-.hero-block--compact-mobile {
-  display: none;
+.page-rail {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.page-rail > * + * {
+  margin-top: var(--ag-space-l);
 }
 
 /* Step 3: Two columns kick in at 992px viewport width — hero left, content
    right. Below this everything stacks single-column; a real sidebar column
    needs more room than that to avoid squeezing the content column too
    narrow to be worth it. Most pages only have one thing on the right
-   (posts), but the homepage also has .traits-col — the :has() below
+   (posts), but the homepage also has .page-rail — the :has() below
    promotes that to its own row in the same right-hand column rather than
    a third column, since a hero-spans-two-rows shape only makes sense when
    there's a second thing to put in that second row. Pages without
-   .traits-col get the single-row template, so there's no empty named area
+   .page-rail get the single-row template, so there's no empty named area
    for the grid to size a phantom row for.
 
    The query itself is 938px, not 992px: content-col is the 1fr sibling of
@@ -134,10 +140,10 @@ body::before {
     padding: 2rem 2.5rem;
   }
 
-  .content-col main:has(> .traits-col) {
+  .content-col main:has(> .page-rail) {
     grid-template-areas:
       'hero posts'
-      'hero traits';
+      'hero rail';
   }
 
   /* Default: all direct children land in the posts column */
@@ -158,35 +164,28 @@ body::before {
     grid-area: hero;
   }
 
-  .content-col main > .traits-col {
-    grid-area: traits;
+  .content-col main > .page-rail {
+    grid-area: rail;
   }
 
-  /* Undoes the hiding above — display: contents rather than block so
-     the character sheet, related posts, and browse-tags still land
-     directly in .hero-section's own flow, exactly as if this wrapper
-     didn't exist. */
-  .hero-block--compact-mobile {
-    display: contents;
+  .hero-sheet {
+    display: block;
   }
 }
 
-/* Step 5: Three-column spread at desktop — hero left, posts center, traits
-   right. align-items and the grid-area assignments from the 992px query
-   above still apply and aren't redeclared — but grid-template-areas has to
-   be, and to both selectors: :has(> .traits-col) (0,2,1) outranks the
-   plain .content-col main (0,1,1) it would otherwise just override by
-   source order, so the homepage would stay on the two-row area forever
-   without an equally-specific override here too. Three columns fit hero,
-   posts, and traits side by side either way, so both selectors converge
-   on the same single-row template — a page with no .traits-col just
-   leaves that column empty, same as it always has above 1400px. */
+/* Step 5: Three-column spread at desktop — hero left, posts center, rail
+   right. A page with no rail keeps two columns and gives the posts the room.
+   The :has() selector has to repeat here: it outranks the plain
+   .content-col main rule above. */
 @container content-col (min-width: 1400px) {
-  .content-col main,
-  .content-col main:has(> .traits-col) {
+  .content-col main {
     gap: 3rem;
-    grid-template-areas: 'hero posts traits';
-    grid-template-columns: 20% 1fr 20%;
+    grid-template-columns: 18% 1fr;
+  }
+
+  .content-col main:has(> .page-rail) {
+    grid-template-areas: 'hero posts rail';
+    grid-template-columns: 18% 1fr 21%;
   }
 }
 

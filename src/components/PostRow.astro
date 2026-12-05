@@ -1,0 +1,63 @@
+---
+import { formatDate, type Post } from '../posts';
+import Thumb from './Thumb.astro';
+
+interface Props {
+  post: Post;
+  /** Shown before the date, e.g. "Part 2". */
+  label?: string;
+}
+
+const { post, label } = Astro.props;
+---
+
+<li class="post-row">
+  <div class="row-photo">
+    <Thumb post={post} />
+  </div>
+  <div class="row-text">
+    <p class="row-meta">
+      {label && <>{label} · </>}
+      <time datetime={post.pubDate}>{formatDate(post.pubDate)}</time> · {post.type}
+    </p>
+    <a class="row-title" href={post.url}>
+      {post.title}
+    </a>
+  </div>
+</li>
+
+<style>
+  .post-row {
+    align-items: center;
+    background: var(--surface-raised);
+    border: 1px solid var(--pencil);
+    border-radius: 2px;
+    display: flex;
+    gap: var(--ag-space-s);
+    padding: var(--ag-space-xs);
+  }
+
+  .row-photo {
+    flex: 0 0 clamp(4.5rem, 22%, 7.5rem);
+  }
+
+  .row-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .row-meta {
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-2xs);
+    margin: 0 0 var(--ag-space-3xs);
+    text-transform: uppercase;
+  }
+
+  .row-title {
+    color: var(--ink);
+    display: block;
+    overflow-wrap: anywhere;
+    padding: var(--ag-space-3xs) 0;
+  }
+</style>

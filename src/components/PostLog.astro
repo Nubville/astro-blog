@@ -1,0 +1,72 @@
+---
+import { formatDate, TYPE_GLYPH, type Post } from '../posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="post-log" role="list">
+  {posts.map((post) => (
+    <li>
+      <time datetime={post.pubDate}>{formatDate(post.pubDate)}</time>
+      <a href={post.url}>{post.title}</a>
+      <span class="log-type">
+        <span aria-hidden="true">{TYPE_GLYPH[post.type]}</span> {post.type}
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .post-log {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    & li {
+      border-bottom: 1px dashed var(--pencil);
+      display: grid;
+      gap: var(--ag-space-3xs) var(--ag-space-s);
+      grid-template-columns: 1fr auto;
+      padding: var(--ag-space-xs) 0;
+    }
+
+    & a {
+      color: var(--ink);
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+
+  time,
+  .log-type {
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: var(--ag-font-size-2xs);
+    text-transform: uppercase;
+  }
+
+  .log-type {
+    justify-self: end;
+  }
+
+  @container main-canvas (min-width: 900px) {
+    .post-log li {
+      align-items: baseline;
+      grid-template-columns: 7.5rem 1fr auto;
+    }
+
+    .post-log a {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .post-log .log-type {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+</style>

@@ -6,9 +6,9 @@ description: 'A deck builder I didn’t think I could easily make, public deck p
 author: 'Andrew Garman'
 image:
   url: '/images/compressed/post22/deck-page.webp'
-  alt: 'A public deck page for a made-up deck called Nut Job. The commander card, Hazel of the Rootbloom, sits tilted on the left. Beside it are the tags squirrels, sacrifice and tokens, a price of $194.35, a mana curve chart, and buttons to copy the list or read the upgrade story.'
-  width: 1152
-  height: 450
+  alt: 'A public deck page for a made-up deck called Nut Job. The commander card, Hazel of the Rootbloom, sits tilted on the left. Beside it are the tags squirrels, sacrifice and tokens, a price of $194.35, a mana curve chart, and buttons to copy the list or read the upgrade story. Below are menus for phase, grouping, sorting and view, then a Heaviest hitters row of cards led by Parallel Lives and Craterhoof Behemoth.'
+  width: 1200
+  height: 750
 tags: ['claude', 'web-components', 'accessibility']
 type: spellbook
 ---

@@ -85,7 +85,7 @@ The upgrades in these screenshots are invented, on a sample deck. You can poke a
 
 ## What’s next
 
-I want those deck links to look good when someone pastes one into Discord. And I’d like you to be able to write up a deck that isn’t in a league at all, because the story is the fun part.
+Deck and story links already show your commander and a short summary when you paste one into Discord. Next, I’d like you to be able to write up a deck that isn’t in a league at all, because the story is the fun part.
 
 ---
 

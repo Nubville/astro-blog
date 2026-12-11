@@ -79,7 +79,7 @@ The upgrades in these screenshots are invented, on a sample deck. You can poke a
 
 ## Also since last time
 
-- **A live tracker** for entering results while the game is still going: tap what happens, mark who gets knocked out and places fill themselves in. A reload doesn’t lose it.
+- **A live tracker** on bigger screens for entering results while the game is still going: tap what happens, mark who gets knocked out and places fill themselves in. A reload doesn’t lose it.
 - **Time zones** you can choose, for the friend who’s never in the league’s.
 - **Discord announcements** are out of testing.
 

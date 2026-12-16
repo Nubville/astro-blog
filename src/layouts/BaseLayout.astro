@@ -41,6 +41,8 @@ interface Props {
   eyebrow?: string;
   /** The sidebar's character sheet. Posts take the short one. */
   sheet?: 'full' | 'short';
+  /** Keeps a one-off page out of search results. The page must also stay out of the sitemap. */
+  noindex?: boolean;
 }
 
 const {
@@ -54,6 +56,7 @@ const {
   heroNameHeading = 'h2',
   eyebrow = Astro.url.pathname.replace(/^\/|\/$/g, '') || 'home',
   sheet = 'full',
+  noindex = false,
 } = Astro.props;
 
 // Titles read "Post name — Andrew Garman — Dev Blog", except the homepage,
@@ -101,6 +104,7 @@ const publishedISO = pubDate ? new Date(pubDate).toISOString() : undefined;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE_AUTHOR} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link

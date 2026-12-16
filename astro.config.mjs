@@ -14,13 +14,7 @@ export default defineConfig({
   // that actually need a component. It inherits the `markdown` config below
   // (Shiki theme included) automatically, so code blocks render identically
   // in both.
-  integrations: [
-    mdx(),
-    sitemap({
-      // Unlisted one-off pages: shared by link only, so search engines don't get pointed at them.
-      filter: (page) => !page.includes('/wow-forever-consumables'),
-    }),
-  ],
+  integrations: [mdx(), sitemap()],
   vite: {
     build: {
       // Astro inlines hoisted <script> chunks under this size (default 4096

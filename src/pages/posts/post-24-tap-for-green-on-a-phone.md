@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/MarkdownPostLayout.astro
 title: 'Tap for Green: Every Page Gets a Phone Version'
-pubDate: 2026-12-29
+pubDate: 2026-12-24
 description: 'A week of making a league site work on a phone: design a page first, build it, let a browser walk it, and the small decisions, like tap-to-cycle answers, that decided how it feels.'
 author: 'Andrew Garman'
 image:

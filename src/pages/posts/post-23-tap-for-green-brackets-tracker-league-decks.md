@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/MarkdownPostLayout.astro
 title: 'Tap for Green: A Bracket Check, a Shared Tracker and Decks That Live in the League'
-pubDate: 2026-12-29
+pubDate: 2026-12-23
 description: 'Eighteen days of Tap for Green in three stories: a bracket check that only claims what it can know, a live game tracker that treats every tap as an event, and one deck that grows with the league.'
 author: 'Andrew Garman'
 image:

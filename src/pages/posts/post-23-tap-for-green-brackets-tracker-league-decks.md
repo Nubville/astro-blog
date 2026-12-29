@@ -15,7 +15,7 @@ type: spellbook
 
 # Tap for Green: A Bracket Check, a Shared Tracker and Decks That Live in the League
 
-[Last time](/posts/post-22-tap-for-green-deck-story/) I had public deck pages and upgrade stories. Since then the site’s change log has gone from a handful of entries to well over a hundred, and I can’t write about all of them. These are the three that changed how my league actually works. As before, I steered and Claude Code wrote the code, usually mocking a screen up first.
+[Last time](/posts/post-22-tap-for-green-deck-story/) I had public deck pages and upgrade stories. Since then the site’s change log has picked up well over a hundred entries, and I can’t write about all of them. These are the three that changed how my league actually works. As before, I steered and Claude Code wrote the code, usually mocking a screen up first.
 
 ## A bracket check that only claims what it knows
 
@@ -44,7 +44,7 @@ There’s also a Game Changers page now, which groups the cards by color, type o
 
 Scoring a game in Tap for Green means tapping things: who’s out, who got a bonus, how many eliminations. Doing that on four phones at one table is the problem the tracker is for.
 
-So now anyone in a pod can open the **Live tracker** on the same game. Every tap shows up on everyone’s screen within a few seconds, with who made it. It polls every few seconds, which is plenty fast for a card game.
+So now anyone in a pod can open the **Live tracker** on the same game. Every tap shows up on everyone’s screen within a few seconds, with who made it. It polls every three seconds, which is plenty fast for a card game.
 
 The design that made this work is that a tap is an event, and a game’s scoresheet is just what you get by applying the events in order:
 

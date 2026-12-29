@@ -116,4 +116,13 @@ depends_on:
 
 The API, the bot and the daily encrypted backups all run from the droplet, for about $6 a month. The old home setup is switched off but kept for now, in case I need to roll back. I wrote a runbook for the new server, covering how to update it, read its logs, restore a backup and roll back, so I never have to remember any of this at 2 a.m.
 
-One check is still ahead of me: rebooting the droplet once to prove everything comes back on its own. Reboots are where setups like this usually fail.
+Then I rebooted the droplet, because reboots are where setups like this usually fail. I ran a health check against the API every five seconds from another machine and read the log afterward:
+
+```text
+16:04:28  sudo reboot
+16:04:30  530   the tunnel is gone
+16:05:11  502   the tunnel is back, the API isn't yet
+16:05:17  200   healthy again
+```
+
+About 47 seconds, and I didn't start anything by hand. All three containers came back on their own. The bot did log one failed lookup of the website on the way up, for the same reason as before: Docker’s restart policy brings containers back without honoring `depends_on`, which only applies when you run `docker compose up`. The bot checks again every minute, so it fixed itself.
